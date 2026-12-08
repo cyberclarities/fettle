@@ -1,0 +1,6 @@
+{% extends "base.html" if current_user.is_authenticated else "error_bare.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<div class="head"><div><div class="eyebrow">Error {{ code }}</div><h1>{{ message }}</h1></div></div>
+<p><a href="{{ url_for('main.dashboard') }}">Back to the dashboard</a></p>
+{% endblock %}

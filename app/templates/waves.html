@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Notices &amp; waves{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Notices and waves</h1>
+    <p>Oldest first, one age bucket at a time. Every wave goes to the security team as a dry run before anyone else sees it.</p>
+  </div>
+</div>
+
+{% if prepared %}
+<section class="banner">
+  <div class="grow3">
+    <h2>Wave {{ prepared.number }} dry run is ready for review</h2>
+    <p>{{ cycles|length }} notices for {{ prepared.bucket|bucket_label }} were built {{ prepared.prepared_at|dt }} and copied to the security team only. Check owners, steps and wording, then release.</p>
+  </div>
+  <div class="filters">
+    <a class="btn" href="{{ url_for('waves.recipients', wave_id=prepared.id) }}">Download recipient list</a>
+    {% if current_user.can('prepare') %}
+    <form class="inline" method="post" action="{{ url_for('waves.cancel', wave_id=prepared.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger" type="submit">Cancel wave</button></form>
+    {% endif %}
+    {% if current_user.can('release') %}
+    <form class="inline filters" method="post" action="{{ url_for('waves.release', wave_id=prepared.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="small"><input type="checkbox" name="confirm" value="yes" required> I've checked the dry run</label>
+      <button class="btn primary" type="submit">Release wave {{ prepared.number }} to users</button>
+    </form>
+    {% else %}
+    <span class="small muted">An admin releases waves.</span>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card flush">
+  <div class="head pad-head"><h2>Wave {{ prepared.number }} recipients</h2></div>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>Person</th><th>Manager</th><th>Devices</th><th>KEV findings</th><th>Dry-run notice</th></tr></thead>
+    <tbody>{% for c in cycles %}
+      <tr><td>{{ c.user_name or c.user_email }}<div class="sub">{{ c.user_email }}</div></td>
+      <td>{{ c.manager_name or "—" }}{% if not c.manager_email %} <span class="pill warn">none in Entra</span>{% endif %}</td>
+      <td class="mono">{{ c.items|map(attribute='finding.device.hostname')|unique|join(', ') }}</td>
+      <td class="mono">{{ c.items|length }}</td>
+      <td>{% for n in c.notices if n.kind == 'dry_run' %}<a href="{{ url_for('waves.notice', notice_id=n.id) }}">Preview</a> <span class="pill {{ 'ok' if n.status == 'sent' else 'muted' if n.status == 'skipped' else 'bad' }}">{{ n.status }}</span>{% endfor %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% else %}
+<section class="card">
+  <h2>Prepare the next wave</h2>
+  <p>People are grouped by their oldest open KEV finding. Preparing builds each notice and sends a dry-run copy to the security team. Nothing reaches users until release.</p>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>Oldest finding</th><th>People waiting</th></tr></thead>
+    <tbody>{% for key, b in buckets.items() %}
+      <tr><td>{{ b[2] }}{% if key == suggested %} <span class="pill warn">next</span>{% endif %}{% if key == 'all' %} <span class="sub">steady state, once the backlog is through</span>{% endif %}</td><td class="mono">{{ waiting[key] }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% if current_user.can('prepare') %}
+  <form method="post" action="{{ url_for('waves.prepare') }}" class="filters">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="small muted"><b>Bucket</b>
+      <select name="bucket">{% for key, b in buckets.items() %}<option value="{{ key }}" {{ 'selected' if key == suggested }}>{{ b[2] }} ({{ waiting[key] }})</option>{% endfor %}</select>
+    </label>
+    <button class="btn primary" type="submit">Prepare wave and send dry run</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="card flush">
+  <div class="head pad-head"><h2>All waves</h2></div>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>Wave</th><th>Oldest finding</th><th>People</th><th>Prepared</th><th>Released</th><th>Status</th><th></th></tr></thead>
+    <tbody>{% for w in waves %}
+      <tr><td><b>Wave {{ w.number }}</b></td><td>{{ w.bucket|bucket_label }}</td><td class="mono">{{ w.cycles.count() }}</td>
+      <td class="nowrap">{{ w.prepared_at|dt }}<div class="sub">{{ w.prepared_by }}</div></td>
+      <td class="nowrap">{{ w.released_at|dt }}<div class="sub">{{ w.released_by or "" }}</div></td>
+      <td>{% if w.status == 'prepared' %}<span class="pill warn">Dry run ready</span>{% elif w.status == 'released' %}<span class="pill info">In review</span>{% elif w.status == 'complete' %}<span class="pill ok">Complete</span>{% else %}<span class="pill muted">{{ w.status|capitalize }}</span>{% endif %}</td>
+      <td><a class="small" href="{{ url_for('waves.recipients', wave_id=w.id) }}">CSV</a></td></tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">No waves yet.</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+<p class="small muted">Notices come from {{ config.MAIL_FROM_NAME }} &lt;{{ config.MAIL_FROM or "MAIL_FROM not set" }}&gt;; replies go to {{ config.MAIL_REPLY_TO or "MAIL_REPLY_TO not set" }}. Mail sending is <b>{{ "on" if config.MAIL_ENABLED else "off" }}</b>.</p>
+{% endblock %}

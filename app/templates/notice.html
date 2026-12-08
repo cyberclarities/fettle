@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Notice{% endblock %}
+{% block content %}
+<nav class="small muted" aria-label="Breadcrumb"><a href="{{ url_for('waves.index') }}">Notices &amp; waves</a> / Notice {{ notice.id }}</nav>
+<div class="row">
+  <section class="card grow1">
+    <h2>{{ {"first": "First notice", "second": "Second notice", "dry_run": "Dry-run copy", "servicedesk_list": "Service Desk list"}.get(notice.kind, notice.kind) }}</h2><div class="sub"></div>
+    <div class="kv"><span>From</span><span>{{ config.MAIL_FROM_NAME }} &lt;{{ config.MAIL_FROM }}&gt;</span></div>
+    <div class="kv"><span>Reply-To</span><span>{{ config.MAIL_REPLY_TO or "—" }}</span></div>
+    <div class="kv"><span>To</span><span>{{ notice.to_addrs }}</span></div>
+    {% if notice.cc_addrs %}<div class="kv"><span>Cc</span><span>{{ notice.cc_addrs }}</span></div>{% endif %}
+    <div class="kv"><span>Subject</span><b>{{ notice.subject }}</b></div>
+    <div class="kv"><span>Built</span><span>{{ notice.created_at|dt }}</span></div>
+    <div class="kv"><span>Status</span><span class="pill {{ 'ok' if notice.status == 'sent' else 'bad' if notice.status == 'failed' else 'muted' }}">{{ notice.status }}</span></div>
+    {% if notice.error %}<p class="small muted">{{ notice.error }}</p>{% endif %}
+  </section>
+  <section class="card grow3">
+    <iframe class="preview" title="Notice as the recipient sees it" sandbox src="{{ url_for('waves.notice_body', notice_id=notice.id) }}"></iframe>
+  </section>
+</div>
+{% endblock %}

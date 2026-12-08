@@ -1,0 +1,3685 @@
+{
+  "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+  "@graph": [
+    {
+      "type": "CreationInfo",
+      "@id": "_:creationinfo",
+      "specVersion": "3.0.1",
+      "created": "2026-12-08T03:30:00Z",
+      "createdBy": [
+        "https://spdx.org/spdxdocs/fettle/Organization-f7cfd642258f7bb08187"
+      ],
+      "createdUsing": [
+        "https://spdx.org/spdxdocs/fettle/Tool-9a3ef5f79e0d99ae1ad1"
+      ]
+    },
+    {
+      "type": "Organization",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Organization-f7cfd642258f7bb08187",
+      "creationInfo": "_:creationinfo",
+      "name": "Fettle owner (publisher not yet stated; see SBOM.md)"
+    },
+    {
+      "type": "Tool",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Tool-9a3ef5f79e0d99ae1ad1",
+      "creationInfo": "_:creationinfo",
+      "name": "tools/make_spdx.py (Fettle)"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "creationInfo": "_:creationinfo",
+      "name": "Fettle",
+      "software_packageVersion": "0.1.1",
+      "software_primaryPurpose": "application",
+      "software_copyrightText": "NOASSERTION",
+      "description": "Self-hosted KEV notice and follow-up service"
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-8560fc6692684d8df522",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "NOASSERTION"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc",
+      "creationInfo": "_:creationinfo",
+      "name": "alembic",
+      "software_packageVersion": "1.20.1",
+      "software_packageUrl": "pkg:pypi/alembic@1.20.1",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/alembic@1.20.1"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MIT"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-a545931a9b252b313ac6",
+      "creationInfo": "_:creationinfo",
+      "name": "apscheduler",
+      "software_packageVersion": "3.11.3",
+      "software_packageUrl": "pkg:pypi/apscheduler@3.11.3",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/apscheduler@3.11.3"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-d7a5bf600361da830304",
+      "creationInfo": "_:creationinfo",
+      "name": "authlib",
+      "software_packageVersion": "1.9.5",
+      "software_packageUrl": "pkg:pypi/authlib@1.9.5",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/authlib@1.9.5"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "BSD-3-Clause"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-e743935b6c1cac425c8b",
+      "creationInfo": "_:creationinfo",
+      "name": "blinker",
+      "software_packageVersion": "1.9.0",
+      "software_packageUrl": "pkg:pypi/blinker@1.9.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/blinker@1.9.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-d04702dd300eeab19f22",
+      "creationInfo": "_:creationinfo",
+      "name": "certifi",
+      "software_packageVersion": "2026.11.20",
+      "software_packageUrl": "pkg:pypi/certifi@2026.11.20",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/certifi@2026.11.20"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-09962c1dc23fac80a0e5",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MPL-2.0"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-394ef6f5903b4c80d406",
+      "creationInfo": "_:creationinfo",
+      "name": "cffi",
+      "software_packageVersion": "2.1.1",
+      "software_packageUrl": "pkg:pypi/cffi@2.1.1",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/cffi@2.1.1"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-30c9d55094e8d7287191",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MIT-0"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-8c6a4fda2661b49696dd",
+      "creationInfo": "_:creationinfo",
+      "name": "charset-normalizer",
+      "software_packageVersion": "3.5.3",
+      "software_packageUrl": "pkg:pypi/charset-normalizer@3.5.3",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/charset-normalizer@3.5.3"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-c92489803f804295336a",
+      "creationInfo": "_:creationinfo",
+      "name": "click",
+      "software_packageVersion": "8.5.1",
+      "software_packageUrl": "pkg:pypi/click@8.5.1",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/click@8.5.1"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c",
+      "creationInfo": "_:creationinfo",
+      "name": "cryptography",
+      "software_packageVersion": "50.0.2",
+      "software_packageUrl": "pkg:pypi/cryptography@50.0.2",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/cryptography@50.0.2"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-c4cec3c11ff960b12e50",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "Apache-2.0 OR BSD-3-Clause"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "creationInfo": "_:creationinfo",
+      "name": "flask",
+      "software_packageVersion": "3.1.3",
+      "software_packageUrl": "pkg:pypi/flask@3.1.3",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/flask@3.1.3"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-c397ffebc93fbfe9a24e",
+      "creationInfo": "_:creationinfo",
+      "name": "flask-login",
+      "software_packageVersion": "0.6.3",
+      "software_packageUrl": "pkg:pypi/flask-login@0.6.3",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/flask-login@0.6.3"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-6a7ce9b2d82af963e1a1",
+      "creationInfo": "_:creationinfo",
+      "name": "flask-migrate",
+      "software_packageVersion": "4.1.0",
+      "software_packageUrl": "pkg:pypi/flask-migrate@4.1.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/flask-migrate@4.1.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-dd0c0b80f29422d69252",
+      "creationInfo": "_:creationinfo",
+      "name": "flask-sqlalchemy",
+      "software_packageVersion": "3.1.1",
+      "software_packageUrl": "pkg:pypi/flask-sqlalchemy@3.1.1",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/flask-sqlalchemy@3.1.1"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-46ad92abc9cd080ac694",
+      "creationInfo": "_:creationinfo",
+      "name": "flask-wtf",
+      "software_packageVersion": "1.3.0",
+      "software_packageUrl": "pkg:pypi/flask-wtf@1.3.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/flask-wtf@1.3.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-5fe16a0787d78a32ef1d",
+      "creationInfo": "_:creationinfo",
+      "name": "greenlet",
+      "software_packageVersion": "3.5.6",
+      "software_packageUrl": "pkg:pypi/greenlet@3.5.6",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/greenlet@3.5.6"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-470174a16095602224bd",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "MIT AND PSF-2.0"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-4a72c1d2ab507fc4fe95",
+      "creationInfo": "_:creationinfo",
+      "name": "gunicorn",
+      "software_packageVersion": "23.0.0",
+      "software_packageUrl": "pkg:pypi/gunicorn@23.0.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/gunicorn@23.0.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-3769d2d8e09fee446922",
+      "creationInfo": "_:creationinfo",
+      "name": "idna",
+      "software_packageVersion": "3.21",
+      "software_packageUrl": "pkg:pypi/idna@3.21",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/idna@3.21"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-9f195381629f5b7aa344",
+      "creationInfo": "_:creationinfo",
+      "name": "itsdangerous",
+      "software_packageVersion": "2.2.0",
+      "software_packageUrl": "pkg:pypi/itsdangerous@2.2.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/itsdangerous@2.2.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-4a4d981cd96ac762d544",
+      "creationInfo": "_:creationinfo",
+      "name": "jinja2",
+      "software_packageVersion": "3.1.6",
+      "software_packageUrl": "pkg:pypi/jinja2@3.1.6",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/jinja2@3.1.6"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-95d88763ba62d1ad3b02",
+      "creationInfo": "_:creationinfo",
+      "name": "joserfc",
+      "software_packageVersion": "1.8.0",
+      "software_packageUrl": "pkg:pypi/joserfc@1.8.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/joserfc@1.8.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-8bec1d96ac97be341ada",
+      "creationInfo": "_:creationinfo",
+      "name": "mako",
+      "software_packageVersion": "1.4.3",
+      "software_packageUrl": "pkg:pypi/mako@1.4.3",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/mako@1.4.3"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5",
+      "creationInfo": "_:creationinfo",
+      "name": "markupsafe",
+      "software_packageVersion": "3.0.4",
+      "software_packageUrl": "pkg:pypi/markupsafe@3.0.4",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/markupsafe@3.0.4"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-f60f91dd3058f335ebd1",
+      "creationInfo": "_:creationinfo",
+      "name": "packaging",
+      "software_packageVersion": "26.4",
+      "software_packageUrl": "pkg:pypi/packaging@26.4",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/packaging@26.4"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-f83c2e92648be1cbb163",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-cd7a8f389ea9ea30b6ee",
+      "creationInfo": "_:creationinfo",
+      "name": "psycopg2",
+      "software_packageVersion": "2.9.13",
+      "software_packageUrl": "pkg:pypi/psycopg2@2.9.13",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/psycopg2@2.9.13"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-e8e5f422d13cc0a31959",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "LGPL-3.0-or-later"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-13bb1be25ca78b5173d7",
+      "creationInfo": "_:creationinfo",
+      "name": "pycparser",
+      "software_packageVersion": "3.12",
+      "software_packageUrl": "pkg:pypi/pycparser@3.12",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/pycparser@3.12"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-3b1f4e4c73414e1524d4",
+      "creationInfo": "_:creationinfo",
+      "name": "python-dotenv",
+      "software_packageVersion": "1.2.4",
+      "software_packageUrl": "pkg:pypi/python-dotenv@1.2.4",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/python-dotenv@1.2.4"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23",
+      "creationInfo": "_:creationinfo",
+      "name": "requests",
+      "software_packageVersion": "2.34.2",
+      "software_packageUrl": "pkg:pypi/requests@2.34.2",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/requests@2.34.2"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-2af71558e438db0b73a2",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "Apache-2.0"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e",
+      "creationInfo": "_:creationinfo",
+      "name": "sqlalchemy",
+      "software_packageVersion": "2.0.57",
+      "software_packageUrl": "pkg:pypi/sqlalchemy@2.0.57",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/sqlalchemy@2.0.57"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-1d8020c6006207ed2fea",
+      "creationInfo": "_:creationinfo",
+      "name": "typing-extensions",
+      "software_packageVersion": "4.16.0",
+      "software_packageUrl": "pkg:pypi/typing-extensions@4.16.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/typing-extensions@4.16.0"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-606b04e71db9ca7a05d4",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "PSF-2.0"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-ee340b207e53420b5049",
+      "creationInfo": "_:creationinfo",
+      "name": "tzdata",
+      "software_packageVersion": "2026.6",
+      "software_packageUrl": "pkg:pypi/tzdata@2026.6",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/tzdata@2026.6"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-6d6c1196f737b4f544f7",
+      "creationInfo": "_:creationinfo",
+      "name": "tzlocal",
+      "software_packageVersion": "5.4.5",
+      "software_packageUrl": "pkg:pypi/tzlocal@5.4.5",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/tzlocal@5.4.5"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-d78a98a9a8c9aba41a21",
+      "creationInfo": "_:creationinfo",
+      "name": "urllib3",
+      "software_packageVersion": "2.8.0",
+      "software_packageUrl": "pkg:pypi/urllib3@2.8.0",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/urllib3@2.8.0"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-8ec98ad2685d489ab6b8",
+      "creationInfo": "_:creationinfo",
+      "name": "werkzeug",
+      "software_packageVersion": "3.1.9",
+      "software_packageUrl": "pkg:pypi/werkzeug@3.1.9",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/werkzeug@3.1.9"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-0b64a161b147a7b2b030",
+      "creationInfo": "_:creationinfo",
+      "name": "wtforms",
+      "software_packageVersion": "3.3.2",
+      "software_packageUrl": "pkg:pypi/wtforms@3.3.2",
+      "software_primaryPurpose": "library",
+      "externalIdentifier": [
+        {
+          "type": "ExternalIdentifier",
+          "externalIdentifierType": "packageUrl",
+          "identifier": "pkg:pypi/wtforms@3.3.2"
+        }
+      ]
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-80fce1c5d868a683dff6",
+      "creationInfo": "_:creationinfo",
+      "name": "python",
+      "software_packageVersion": "3.12-alpine3.24",
+      "software_packageUrl": "pkg:docker/library/python@3.12-alpine3.24",
+      "software_primaryPurpose": "container"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-e069caf2fdd08a9b2f51",
+      "creationInfo": "_:creationinfo",
+      "name": "postgres",
+      "software_packageVersion": "16-alpine",
+      "software_packageUrl": "pkg:docker/library/postgres@16-alpine",
+      "software_primaryPurpose": "container"
+    },
+    {
+      "type": "software_Package",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Package-137e79882d496c1eac6a",
+      "creationInfo": "_:creationinfo",
+      "name": "libpq",
+      "software_packageVersion": "18.7-r0",
+      "software_packageUrl": "pkg:apk/alpine/libpq@18.7-r0?distro=alpine-3.24",
+      "software_primaryPurpose": "library"
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-862b60fb5097233106c3",
+      "creationInfo": "_:creationinfo",
+      "name": "./.dockerignore",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "6588002c0b7f804aa67987cdf39b7e7d52dfd1148580469d0dc3b48bbfe71f4b"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "b2bd45d4902d1335edd3d9f1f5a0676f1f6e711c"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-2c85065cdef408c86cf1",
+      "creationInfo": "_:creationinfo",
+      "name": "./.env.example",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ff7be3d16620e3b41449e34cf65fd2978a6bb3ab55846ed6bd4be5c2f93e9b27"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "dc25d20d437c4b161fc6a630b534808b746f066e"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-a026172919bca6df9985",
+      "creationInfo": "_:creationinfo",
+      "name": "./.gitignore",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "26d690206377c3649e688e49327565ba33e652f43b5f2699fa6f3c6b945b0039"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "2fcdcfc855d6090a7541d900241381ea41c1b3ea"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-e261b6a3b2367d01044f",
+      "creationInfo": "_:creationinfo",
+      "name": "./CLAUDE.md",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ced151e4377394f6e24fed4d6a509ad42e0d444b94b388a99b53491a0ff85208"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "6c6715d500508bb4d4bd0c6ede5e49f85f4947db"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-9c9c74172f9948420654",
+      "creationInfo": "_:creationinfo",
+      "name": "./Dockerfile",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "c8671a45c3134ae135b7e56d004685f2967dd4ba907d9669ded37e782b0d9ba8"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "0f3361e1bdd68ef7b38e02a447c748e2663fa575"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-bc1e72189ef6f67fb55a",
+      "creationInfo": "_:creationinfo",
+      "name": "./README.md",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "26e19bc29facb5c45298ba37d140e75ad4f4d8b34dd2a60e6b831e5b85471260"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "bee6bfe99e3225f8606fc7cf04772b4bbfae576f"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-cfef6547bca1e5d67559",
+      "creationInfo": "_:creationinfo",
+      "name": "./ROADMAP.md",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "d2c5f32757e7f9c9cadef5dd166fd80a17b93c6819a4b7eef9949fb2e2d1a390"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "344705aaf836f12a8466af67567f17759178acd4"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-ffd43ae4635abd266fa0",
+      "creationInfo": "_:creationinfo",
+      "name": "./SBOM.md",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "218af96e69ad82d13492c5bd9d748fa4b0cff7703c5dbd1e2a8952d0f1c705e5"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "157930c11363f95463039c74bb6cb9b401f17410"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-36593e2c81acb53b912e",
+      "creationInfo": "_:creationinfo",
+      "name": "./SETUP.md",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "23271ebdea2fcd5f16f0915a37dbf1612768407c0a344bf1e34a56f8e5d861a8"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "5be38c5dc275e2f4726a71ec0a71bf168f999136"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-91af9a257a14bd328361",
+      "creationInfo": "_:creationinfo",
+      "name": "./VERSION",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "80447316529fc62014fbaa047fb67c51ac30e32830cda370405349d8d66d196c"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "14bec769b3e144ab1f67f14aab0ae2c1235196ac"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-f54479cb7d1e396cb10f",
+      "creationInfo": "_:creationinfo",
+      "name": "./docker-compose.nginx.yml",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "4a65cdc1c691f9d91169a3b5b4dc0140fc39b637c8c10d4cf29fd0ebb5fe8248"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "7db4ca62f978e329df33f8203099fb69315b30a3"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-2c7f793493cae77efaf7",
+      "creationInfo": "_:creationinfo",
+      "name": "./docker-compose.yml",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "3ab930f34bef9b389eebcad1003e0bf4265f13d82bc15c8be09118aad990d764"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "653dc80a2bf57140c813f1fdd7e98a78ba79f384"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-052ce85e9e8fa5d108e7",
+      "creationInfo": "_:creationinfo",
+      "name": "./requirements-dev.txt",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "3c3ad6730cf0c0417b77bae38e53c11fa8cd96a34f2f8956998bafc0aaf3ef17"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "9a9056d5dd790c3113429d1c563859c2b690ec81"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-383bbcf05c5f27f0d2e9",
+      "creationInfo": "_:creationinfo",
+      "name": "./requirements.txt",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "173509eb3f0c0a701e3f811e2ce4dc729524d549fdcc18473a38ba77fa5dea63"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "c97ce42d9c490081825e7c8fb52978f9c68c84b3"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-2ea86200d012398334b0",
+      "creationInfo": "_:creationinfo",
+      "name": "./run.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "467f944b4c06bbff662daa043e90cf95a2225cbc72410f6c8511d81ae2248372"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "062dc5361e620c768e749187cfb34efd756a347d"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-4149e70ab60bba2b2a67",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/__init__.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "1d09be5ddeef4a47bb70b55f4867ffeb188f4606c57ccb8f9cf2010e3184bddc"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "52d7a85e68f7b65546d1cb2c4c7ae3944c72f3fc"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-2fcbc8687612058c3fdd",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/config.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "45e1de40d8c257c098dce4cda1caeb78a231e5e9b1c6a1f7b92fe78d4e047853"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "7c58bd00614b42f12c8a50f7d3453ac0626c2f2c"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-c87ea8b162b7738b3d74",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/ingest.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "8a6d26bc2ba43ee9d8fe6d1e7949f1ccf59b51ab955d7ff882f668850959f313"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "079cf0cbcd66fde481f380490bb9f14525accacf"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-367201e4e21304a578f9",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/models.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "7953d5495f142e58b468ccdf0b1302dc9737ea001e590a287e65246ad39bc0d6"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "96ab3a91cfb8095b478ae6a183f86a5966458de3"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-0b4d7ce5ff97ca263d99",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/scheduler.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "91af7b0c651d44ab7e31f3d53a0d919520825aab654b1b99378448e57bae5c88"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "b86d68eee8fe31db3f61d67fd718b84dbc0aa6a5"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-1cb47ea2cf7af77ec977",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/views.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "60b7d6097fbef0f003d365d0403a4ca38a3e2a8e442dc073b76c839e64c1306c"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "a2fe2b72aee6376ffddb3ae4af99d1febd9ee4c5"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-8556beff3414f53089eb",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/workflow.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "bd1772b919649850d9b250bed9dc4372fc6183123fd82ce0e86dd9f9d1986f26"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "c8bebc84b393c469aed8bde1846d8d0845b5cadb"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-bf806278e69fd9790f4e",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/__init__.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ee8f7f7869ecc60485066ac0f4e2df2a03d45455c1c40603468f603cc3768b1c"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "bc6ae3fa8c4ac63109253e87973e4a864036725b"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-f5078a60d1bb3c363ff4",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/admin.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ca7e8c0e91737439753bbd9e88872e22d186eb4813493c153e6956ce59ca598d"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "5ed0e07523a776e3f485e2847178582893917c15"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-65fc9e79d8676c877f53",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/auth.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "e533dac3fb1f375bbdb0fe148f1d9c02fd70125bf7abc1b3efcd766083d574eb"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "07f5453a5d4c73952bb27bd434277a5790b10cc4"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-a17cadc0944c33916ceb",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/main.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "990be5fbe73ef24191e0ceeca0ef1993acb030699c5b360ae5f0e4c310268b43"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "6a14e330aa680c0065ccca7159b682df86788f96"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-10a6c2707379412f2a76",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/queues.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "27338a211ebf636a34c9ceb9ede3b9cab2dce0a14ebd316eb249287906a2ed33"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "df230383b550ae14ba759d60908cb30a87a632a4"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-b491fd4e6e1d161d1bdb",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/reports.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "0df9d94ae67f48e13a92534c505d30da0ef99f6ac7300830acbb9201a123b7c8"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "ca12f61044b65f17fbcb55ba05d3f306ec855c09"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-acb5ff796a7c97709e80",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/routes/waves.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "48ef2cd74f69318a57d93247c36f2767f1091227b3d14be93ae223afe91aa5d7"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "505ebac0366c4153117d0bbf62ee2a3892cccb20"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-7aac6a66d9ea5ddd54d8",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/services/__init__.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-32eb11a9ce13a22d6d82",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/services/graph.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "6b7766cc8de10cf397c5e7c8ed6bc0a662ef2ae8f8a635f99b463c4d9d95b04c"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "dbcf4703f3938d70bb71a788eee816586e019e1b"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-af7848872eade5150720",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/services/oomnitza.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "b6854bd263c009b164356a6c6761a5594781cfec0addc311212505630d58817e"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "29e3794c589ec370578893828173469dc86ef2bc"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-5b9ae473f0c08149ec85",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/services/spotlight.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "30e20d539e8e2972bcd627a410df5be330459f5f061c745a771207c57a28ec90"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "9287a432af08460665779b3f97e04b038b9d732c"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-9157d9f5b3fcc74f7091",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/app.js",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ec56adaeee7540a1ec2c89b6bd5b43bdb2dc8d799175e33091df3475372e1042"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "010863f55f8aeb6b88c168eec9ad41804aa5f0d6"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-8db02b4fc0fff1c1a471",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/fettle.css",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "2239ede0da0142c1bf9abd8eec5d6036bbfe0cf93ac5d191f0796d9dcc091e41"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "e8b54520bda103db515af17c723d60c23928caee"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-6a1dfd7621a35de29fa9",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/apple-touch-icon.png",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "4e0bb6ec59e674f22a2b3f11a0eeba05667686e12b91fde4e2c7352261a8bd15"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "6382df38cbcf1e5ad99e181e1c072a384d3722dd"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-08eeb851f3d4a4da2d18",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/favicon-32.png",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "5b9ba2f282cbdcc99aed5bfec1a36e54903b6d0c037f4ee82668fe4fc2d2429d"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "1837952132cbb31496200a92a1a2ede5d0d58062"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-42c6e41e8b04170e115b",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/favicon.ico",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "78bf3a521c5dac0dca0cecbff0cfa0fde25d5f61a9c1e05b259ec5dbb46c848a"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "9e67d8c4f581e66619165c88696cd41811af1fd0"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-00039f3c94da80fc8795",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/favicon.svg",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "55add277d3a92ef35323e08e9d335ba53d897dea5a0c5d1840d1e0e56f36e259"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "9852ce94459ca7fd619cf4c176e549947c92e1fa"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-e964a2e6b474d83e7ab2",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/fettle-icon.svg",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "e43ff41d1098721a8157d3da0518e67bbdb7e2758186c45cb9985f501d3d58c0"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "185aa0791513c7f508436261ec240f7f5e2bfe2e"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-88842817e53a0fcda62d",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/icon-192.png",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ead71ceb07ea05406a258017423b4a211b3f71b313c038568fae78fb3ae33b35"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "9b0efb7181d0651ea0f730d30cb249968bd506fe"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-52d728ae9be16aa07769",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/icon-512.png",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "58b4bf6857b793c467ba0d4f323e3b9c9f41a603224af63575bc720796405950"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "1f8641d19eca26127af016562ef77a169450e7a6"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-c3c50d5e2fb054de0f09",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/static/icons/site.webmanifest",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "07b0327ede401b1897f2bbcb1f9bfc386e3595ba5b7206cc741ca609946e14b8"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "622be4eb81d349d9d38ba6370a260a3be6ee38ea"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-2b2114f3f3214e3c71ce",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/admin.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "fd05b40d3722dd154273009173c9f82dbeae5c0bfd97fd774376d3ce47edbcf9"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "62c7975114da7640e50fadb71f021e510870731d"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-eb8d4ce4861f7ed1bf82",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/base.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "3cb45bc8b228506ed1b70c4d08fcdf2dc00436e4b58983eea667c432eca455ff"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "492653793924757a6e22561002080143d53e3e95"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-21553cc990b0c62ab600",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/dashboard.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "4075d6a03d43a9b3b7966b01bd4c5d0764fe2b7dc1f38a2afd40fc13ebb3f74d"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "854ee02e986008e56862d4af103fa01bce23b89c"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-31cf8698be30d528b6ae",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/device.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "d80b58c49259cd517b6b369c85a7fbf8513c603ec21e3d3365fa24e7fafecd96"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "07f938129a89d70b79af052e38bf9d62db156fb6"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-61488d6a9d11d33d7896",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/error.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "60e9f2d79b03ea7d5b223638fb752e1e15dec73eb52f64cc6e4d1452c05edff2"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "5553656feff574d4aa2de2dfd549308189f7a24a"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-29f1c1f61749018164cb",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/error_bare.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "76b8de8fa6d15d604e8bc71090435df7c0bf785f5b615a166d60fb0d0f47e2fd"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "a5ee8f6c0312c96ae22a7596eba770bf5564ec87"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-394808c33077ff16f3b6",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/findings.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "b508cdd4b1ec3085335ed1425c0c75361afbe0f2e4a282e33b2a107cdc00fd89"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "d7e990862f832caf59b90d59252b1c0a17afb2a4"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-bc40e8c3063fc3ff471a",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/leadership.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "2f2337e1fa99d169ef6ed9b4143f0bfe3eade32b20fff0c02f646dc0b25e9ebd"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "683cb6fc2114e2628a587ccf5f20d6f8c6b72ca1"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-7fdee3ad1d37a8b183e6",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/login.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "5dd0deba9da2224e6ff8f4242c2dcab81a9f097468282bab33f0baf1e1259852"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "a21cb6a2a6edf09d789dd7e4863e3b64a183c51d"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-7c52a388c69c5459cc98",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/notice.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "c72cd4d298b3388b101b8621d97c9483d04f85a263d9efae11b10e61fcfd73f0"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "a91b455eb4d8b82535655c7ee3d0d6e65d6ad7fc"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-fa4b59546343d4826b65",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/queues.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "a75048809c9fdc1de62296bc117f787cb6ee661cf267f8253cec13656fc54b7b"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "3f0099afdbb62b01047ff76f4ba807df0e504b8c"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-3b20f6ad93aaab9d1d39",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/reports.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "a5bdee082229743276e8233447ffec557f3b2c34a0ffbc4f867bebf345cc8580"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "86e8d421aebd0833dd76816130c4f73e4dca89fe"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-490ff3f4ecefa9f52476",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/waves.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "e8286185cb0e1bccc02d4e9930d486c358fab2420bf3fa090dd2db59682fa735"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "27c01a155919b2f78f39e65d9927a23b85d98266"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-3c117ac212524164907b",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/email/dry_run_banner.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "49555928ae4b3674cd247d7b56e72f6f49b9ea74e71a72daee2ebb169c34da71"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "165792ac448ccff2a3a71db514c4f14595e74bf8"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-b71b574d8a22e200a639",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/email/notice.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "60625379af996cd73ba4a4fd9a8ccd09235acbc37294f5cc28ce6b45c99aab4b"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "d524b5af724ea5f974203bb6872b7f18da045c26"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-28f581230d6cda2aeeb2",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/email/notice.txt",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "df41901a277a24750655adcde53736343f220354250a45765093ee0ce05d15ae"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "16ea4dfcd812e2dadd28f3228a5b3d6985962b8e"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-5040681029828a1eb94d",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/email/servicedesk_list.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "51c33bace9a914c4ada36f2ada3b5bf70861c740f2aab44aa8e295fde4d3f73e"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "a0e2e6512dc942af79b1e03f5ede030a74717fc1"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-6ed44d8caf4dc1ed371f",
+      "creationInfo": "_:creationinfo",
+      "name": "./deploy/postgres-init/10-fettle-app-role.sh",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "76edd557c52cc3e014f99c39c0d41639fdf3fc217deb793cf4ae25ff8641d130"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "906f5fdc0d3cf93aac5eb7225a625849d8e4c4d8"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-de41bc87cb0981325914",
+      "creationInfo": "_:creationinfo",
+      "name": "./migrations/README",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "24bd0dae33abb1c3dc2a0466421d51de196fd7fae8843a2dd13be999d336ec99"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "8e3163e885aa7bc22904c5d01d51a9ab49feee52"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-d8fae1a59c672631a2c8",
+      "creationInfo": "_:creationinfo",
+      "name": "./migrations/alembic.ini",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "4a36049892b3cfa2bc41fb995ad2c900959c08a39d45b7d486c565a60bfca1c9"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "6b652007c8ee61b8bf5b6e3a6d81a4416081121a"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-606eccfd011454a9944f",
+      "creationInfo": "_:creationinfo",
+      "name": "./migrations/env.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "89b2b586c74eb0e0735cd536c90a002336bb7ff105cda5525b038dfcd4a93734"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "14d8f89520829678899a54d0b9cb1e24025e58a9"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-8d00f1bcf22680dfecf8",
+      "creationInfo": "_:creationinfo",
+      "name": "./migrations/script.py.mako",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "f3fc6003e826fce85e8673bb0a22228d68279b4d1996ccc41ed207ac0605265d"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "3f1ab42b543015ecce3d36ecf9c9a20a69890dfb"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-ee398c2c17cca217a631",
+      "creationInfo": "_:creationinfo",
+      "name": "./migrations/versions/f3239782ea37_initial_schema.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "9406e1f744db5a795e76c32c0932eefdf4d5ab0bf7cabb3f4867af7673a65629"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "0ece484392eda02fb2861b6701b614b3c6a0e3d2"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-506fac311ae73acf54d1",
+      "creationInfo": "_:creationinfo",
+      "name": "./secrets/README.md",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "b5aaa251f32d9d55c0fbcce3433ca3afe4bde80ca27259b16cfd8b2c3271f659"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "a5d75b62493d7b69cdf645a4acc4f825f98e1587"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-3c77c72f7f4910cfd0ff",
+      "creationInfo": "_:creationinfo",
+      "name": "./tests/__init__.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-04c49a675a1ca7c16e55",
+      "creationInfo": "_:creationinfo",
+      "name": "./tests/conftest.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "95fbfbe1ef9f61888b502d7896c3be217ec6b4068593919f0ededb34ab1398fe"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "92b6eea57e0b6f6e4c3c6c72a5fd3d5063a24357"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-79472c575e84234ab7c9",
+      "creationInfo": "_:creationinfo",
+      "name": "./tests/test_ingest.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "355501e1cf1c4e5c768fb7210f66f6bc2e38417abad934c0a695d9e0675c0ec8"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "5080a437ec04f344542b5879f45074b1f3b0b8d9"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-9d0897958a52f78f9d71",
+      "creationInfo": "_:creationinfo",
+      "name": "./tests/test_routes.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "a8b39fd8c5e6250864960dc6a80b0acd1d60941555bc444a5e2f67642d42e944"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "5a12e059a4983b81e61c88f793efc7be4ec31458"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-a2d004ce52449a99047e",
+      "creationInfo": "_:creationinfo",
+      "name": "./tests/test_workflow.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "0f937a6703dd734907a070da76d52107cb59860debaf99e87b603c8be42326ad"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "f502078a644ac020b5a7b17870fbfef7e87946b9"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-bfdf08db926c04a9e20d",
+      "creationInfo": "_:creationinfo",
+      "name": "./tools/demo_data.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "fe99d9d7691262ef81f11063000b14ede37f78691178c4de16828fbd1292a967"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "fc0f9f3ce589a1906b28eeb313f570ca5017ee06"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-6e98bef428d0d37ed6ce",
+      "creationInfo": "_:creationinfo",
+      "name": "./tools/make_spdx.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "3a76f466bff8dca4b88b0c2375786acc1fa237a8cdea9d4501fd9919ab457cf8"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "bb50f3752525bbf466c66e2e2f478cc848705e64"
+        }
+      ]
+    },
+    {
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/License-6e237c55b0583cb7bba0",
+      "creationInfo": "_:creationinfo",
+      "simplelicensing_licenseExpression": "CC0-1.0"
+    },
+    {
+      "type": "SpdxDocument",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/SpdxDocument-c7283abd72d81af068db",
+      "creationInfo": "_:creationinfo",
+      "name": "Fettle 0.1.1",
+      "rootElement": [
+        "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1"
+      ],
+      "dataLicense": "https://spdx.org/spdxdocs/fettle/License-6e237c55b0583cb7bba0",
+      "comment": "Namespace https://spdx.org/spdxdocs/fettle/5e8a3adf-4dce-57df-a2f4-e79902f84f26"
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e5c4637509c850037bcf",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "hasDeclaredLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-8560fc6692684d8df522"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b5b0108600a73c38b336",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e434ba944c806195ee7f",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-dcee283f8b574501e003",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-a545931a9b252b313ac6",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0ab7d6b6b15f3c7a3e52",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-a545931a9b252b313ac6"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6cd484e8da639e80bf16",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-d7a5bf600361da830304",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-fbe3f4a16791f09fced6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-d7a5bf600361da830304"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-4adbfe820ede3878b14e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-e743935b6c1cac425c8b",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-fff7a535015fd393938f",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-d04702dd300eeab19f22",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-09962c1dc23fac80a0e5"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-2b3db1e254ed68b3fa6d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-394ef6f5903b4c80d406",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-30c9d55094e8d7287191"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c3f6a4be3abe0e8acd9d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-8c6a4fda2661b49696dd",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-5f1b23dadfab9097104f",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-c92489803f804295336a",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-423e34354310f5762a1d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-c4cec3c11ff960b12e50"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ec139f0485650d01f936",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-a31c18cd0d2fd0b8daa0",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c215abd01b395565bcbe",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-cd9c3f51a0fb774c9719",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-c397ffebc93fbfe9a24e",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-847b47667e95a8321bef",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-c397ffebc93fbfe9a24e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-aef602c675691e9db9e5",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-6a7ce9b2d82af963e1a1",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-19695de1cf1dfd4e207a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-6a7ce9b2d82af963e1a1"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-aad819dafba015baf1d6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-dd0c0b80f29422d69252",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b8b7ee7b04afe026ee5b",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-dd0c0b80f29422d69252"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ab6b8426224f3c41f623",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-46ad92abc9cd080ac694",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6b87bbcc7593df4363d7",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-46ad92abc9cd080ac694"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-efa1f1d1b30bd5cf3e16",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-5fe16a0787d78a32ef1d",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-470174a16095602224bd"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-94f6d7928ca379efe64c",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-4a72c1d2ab507fc4fe95",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b7b4c91e6a9d9ae8abb6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-4a72c1d2ab507fc4fe95"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-f901aa340630f4781052",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-3769d2d8e09fee446922",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-4206c08ba15f852b1224",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-9f195381629f5b7aa344",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-1cb87763c36a95afd456",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-4a4d981cd96ac762d544",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0914544452aca1155dd5",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-95d88763ba62d1ad3b02",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-85e3cdba6882f4975e2d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-8bec1d96ac97be341ada",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e91e8d630ce9dd5d0bba",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-257d8c7eaec168fe3f11",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-f60f91dd3058f335ebd1",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-f83c2e92648be1cbb163"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e389db773fd2dd1b1937",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-cd7a8f389ea9ea30b6ee",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e8e5f422d13cc0a31959"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b537015d43da4701c34b",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-cd7a8f389ea9ea30b6ee"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-783a9cf6d7107cb741fb",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-13bb1be25ca78b5173d7",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-711506f56763a2ce2070",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-3b1f4e4c73414e1524d4",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-f7c7f7c71b7dd54b1de4",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-3b1f4e4c73414e1524d4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c995e4ba67513d9a79a1",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-2af71558e438db0b73a2"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-3b9a22417cc2005eec33",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-03db1636a6c8694cbb75",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0213d04e3bc9beb88877",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7e3823b206e263122f02",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-1d8020c6006207ed2fea",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-606b04e71db9ca7a05d4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ff7a3d7d2c0843066ae2",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ee340b207e53420b5049",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-2af71558e438db0b73a2"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6bb36536fcc192c26a37",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-ee340b207e53420b5049"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c08dd722ec71d36063ef",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-6d6c1196f737b4f544f7",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d986d4c8b275677563f6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-d78a98a9a8c9aba41a21",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-e5dcffe836b6ec8a58e4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-75164db7ad04c01e39b3",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-8ec98ad2685d489ab6b8",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7b6d567a8e3dffcf2ae6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-8ec98ad2685d489ab6b8"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-f10fceb9146ecad18a96",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-0b64a161b147a7b2b030",
+      "relationshipType": "hasConcludedLicense",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/License-118dbcd2d5c9f9b296a9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-1202aed94eb5f180c38e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-8bec1d96ac97be341ada"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d07515550200cea838fc",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6fb9a1a01e331f347164",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1d8020c6006207ed2fea"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-41266ce5413d1597d2bb",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-a545931a9b252b313ac6",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-6d6c1196f737b4f544f7"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-703619bdc54091a470bc",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-d7a5bf600361da830304",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-02d5cb81398c9079376d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-d7a5bf600361da830304",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-95d88763ba62d1ad3b02"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-35b5e6cc6edd4f737a87",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-394ef6f5903b4c80d406",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-13bb1be25ca78b5173d7"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-73fe4a501eb5c7457837",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-394ef6f5903b4c80d406"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-437cb97d7b2bac2b0f96",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1d8020c6006207ed2fea"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-9c318f7c9a1e616a7fc2",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-e743935b6c1cac425c8b"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-fbefafabf5989d51de8e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-c92489803f804295336a"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e3b91764c683f4ecf0fa",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-9f195381629f5b7aa344"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-3265c96fc04f3d9a151d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-4a4d981cd96ac762d544"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-901e2d379d2889aca286",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c95c6971eef0e236715a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-8ec98ad2685d489ab6b8"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-f7ff6168f515191eb323",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-c397ffebc93fbfe9a24e",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ef7bf1569159b9d4a015",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-c397ffebc93fbfe9a24e",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-8ec98ad2685d489ab6b8"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d4feaef228e339486eb1",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-6a7ce9b2d82af963e1a1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-5041837d5b67459024cc"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c77d067106d221b9f70a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-6a7ce9b2d82af963e1a1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-19fffd22e4be0d639bad",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-6a7ce9b2d82af963e1a1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-dd0c0b80f29422d69252"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0bb6a94b9e2371843129",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-dd0c0b80f29422d69252",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-9ee841ef827a0101764d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-dd0c0b80f29422d69252",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-21f8b16ec770732c1fcd",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-46ad92abc9cd080ac694",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-179312a4d78d252bbc63"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ab32ebde9c753d1456ab",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-46ad92abc9cd080ac694",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-9f195381629f5b7aa344"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7bd590be1c1f6900e7d6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-46ad92abc9cd080ac694",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-0b64a161b147a7b2b030"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6a5e6981c19a8c3bd5aa",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-4a72c1d2ab507fc4fe95",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-f60f91dd3058f335ebd1"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-3cb4fd205e6898926dc0",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-4a4d981cd96ac762d544",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-86f76670b6403af7e9c5",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-95d88763ba62d1ad3b02",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-e75ad3fdf6760f8ecf4c"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-75ca08c31cf54a43154a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-8bec1d96ac97be341ada",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-44e33411fee45ee6f72c",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-d04702dd300eeab19f22"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-2d57fe4141b9e702534a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-8c6a4fda2661b49696dd"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-9b0662a8884400f331b0",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-3769d2d8e09fee446922"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-41b05dddf82dab57c9e5",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-f476db2e375592ac5a23",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-d78a98a9a8c9aba41a21"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-2d3b0238e385a5469a17",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-5fe16a0787d78a32ef1d"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-5d4ffe1443105c4dc59c",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-22ac69701764821ff37e",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1d8020c6006207ed2fea"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ee5fb5060427b53953df",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-6d6c1196f737b4f544f7",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-ee340b207e53420b5049"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d9913f094821d3f3761d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-8ec98ad2685d489ab6b8",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-814904a4ede3e09e63ab",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-0b64a161b147a7b2b030",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-1eb0c2cdf8c32b416cc5"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6f52c3e7e8057586a437",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-80fce1c5d868a683dff6"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e9ea526e344cca55ea2e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-e069caf2fdd08a9b2f51"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c5daed322710a8132a7b",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "dependsOn",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/Package-137e79882d496c1eac6a"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b976fd1c8b10058a436d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-862b60fb5097233106c3"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-42b6890c598823f3a0e2",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-2c85065cdef408c86cf1"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-a8dba37350c0f7e8d0a9",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-a026172919bca6df9985"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-95fea4c391ff92a67263",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-e261b6a3b2367d01044f"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-9445cc8f806bd4ad072e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-9c9c74172f9948420654"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0b0bbba5493a555bec8e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-bc1e72189ef6f67fb55a"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d996c02f6d2931f10149",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-cfef6547bca1e5d67559"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-30a1b75e0d0945f3f0ad",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-ffd43ae4635abd266fa0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-c690c1d0105a9462a001",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-36593e2c81acb53b912e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-781a23ebb5c0bc36bdca",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-91af9a257a14bd328361"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-372125eaded0a9db28e9",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-f54479cb7d1e396cb10f"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b9452718583c9ffb4d7d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-2c7f793493cae77efaf7"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-789d41de16e19064736c",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-052ce85e9e8fa5d108e7"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e45bc049596fa845103a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-383bbcf05c5f27f0d2e9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-46c2c3df2bed6c236f82",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-2ea86200d012398334b0"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-1f5512a8f0a6aeec1cb2",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-4149e70ab60bba2b2a67"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-77cde8e0428f5808f909",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-2fcbc8687612058c3fdd"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-3093c76da12dc8745c79",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-c87ea8b162b7738b3d74"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-a65dbad9405a11204e53",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-367201e4e21304a578f9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-3a17218045b8202af613",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-0b4d7ce5ff97ca263d99"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7a7a449d49a15d3380a7",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-1cb47ea2cf7af77ec977"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b5ccdddb411f31e3631f",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-8556beff3414f53089eb"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-919baf342e388d35deea",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-bf806278e69fd9790f4e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d596629b6ec03b6454cc",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-f5078a60d1bb3c363ff4"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-5755ed46fa79f834e39d",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-65fc9e79d8676c877f53"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7eaf72297018b1b43d92",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-a17cadc0944c33916ceb"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-33cc66174bf4ef49128e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-10a6c2707379412f2a76"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7f283cc7098ce9384d8e",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-b491fd4e6e1d161d1bdb"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-27677b44aee7cb42d662",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-acb5ff796a7c97709e80"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ca37581303aefeb5cd32",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-7aac6a66d9ea5ddd54d8"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-fa5057e468ac4d56ddca",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-32eb11a9ce13a22d6d82"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-beefb9d720b63c744efa",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-af7848872eade5150720"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-56d062a313b4075e123f",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-5b9ae473f0c08149ec85"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d684ba451caec4a9eec4",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-9157d9f5b3fcc74f7091"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-bda898ca39955182c711",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-8db02b4fc0fff1c1a471"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-018c4566017088049d16",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-6a1dfd7621a35de29fa9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-732ccfea95a5f27110bb",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-08eeb851f3d4a4da2d18"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d5476dd6fda89eef5722",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-42c6e41e8b04170e115b"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-2b9b98b0b88d7fd6b738",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-00039f3c94da80fc8795"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-be43a7d338982fcb92ef",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-e964a2e6b474d83e7ab2"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-598e4f52d56a9b43dc48",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-88842817e53a0fcda62d"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-2345f71c64926a3f726c",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-52d728ae9be16aa07769"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-4a51db3284ef1b27d313",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-c3c50d5e2fb054de0f09"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-f6ec3129ce6777fa4fa2",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-2b2114f3f3214e3c71ce"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-3583cea900efbb1fa0e3",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-eb8d4ce4861f7ed1bf82"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-fccb1880bace80d62427",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-21553cc990b0c62ab600"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0797fc46224d2be7dbed",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-31cf8698be30d528b6ae"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e700b2e6da3ff6ab3e70",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-61488d6a9d11d33d7896"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-ed9c7b3dcd33b3745f0b",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-29f1c1f61749018164cb"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-5b08cc7f0fa95a5320e4",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-394808c33077ff16f3b6"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-355dc74bfa5cf2261002",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-bc40e8c3063fc3ff471a"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-574347f9ee4ce5559023",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-7fdee3ad1d37a8b183e6"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b0cef4b35e4852fc073a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-7c52a388c69c5459cc98"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0b796ac262f3a60b8f4b",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-fa4b59546343d4826b65"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d62f50f5b81952b8e272",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-3b20f6ad93aaab9d1d39"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-1bb25de52f4a938ec125",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-490ff3f4ecefa9f52476"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-4e7744e619ea85ca4163",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-3c117ac212524164907b"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-35417e3390b21ffc32e6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-b71b574d8a22e200a639"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0724e723a3e2881bd244",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-28f581230d6cda2aeeb2"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-b996e1c6123f44ff1bf0",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-5040681029828a1eb94d"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0ea1dac1bf5201ce3c34",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-6ed44d8caf4dc1ed371f"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-a48a9b81027990792efd",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-de41bc87cb0981325914"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-5699c86259b5f135316c",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-d8fae1a59c672631a2c8"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-bbb2310b7ac505f1c4ac",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-606eccfd011454a9944f"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6d0152e4da28c770f477",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-8d00f1bcf22680dfecf8"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-16458c4f3c591cc92f0f",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-ee398c2c17cca217a631"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-4b7435a9698c8dcb891b",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-506fac311ae73acf54d1"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7bf0af9823d231a6090a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-3c77c72f7f4910cfd0ff"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-efdaf4996ca5c43f4c01",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-04c49a675a1ca7c16e55"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-0c2116c24512bc67bc95",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-79472c575e84234ab7c9"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-45ee5036e698afbe93aa",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-9d0897958a52f78f9d71"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-63a51388ac6306d37659",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-a2d004ce52449a99047e"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-915797e434f10eaccaec",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-bfdf08db926c04a9e20d"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-9ce387ff1922ba45dc16",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-6e98bef428d0d37ed6ce"
+      ]
+    }
+  ]
+}

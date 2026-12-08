@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Fettle</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='fettle.css') }}">
+</head>
+<body>
+<div class="login">
+  <div class="card stack">
+    <img src="{{ url_for('static', filename='icons/fettle-icon.svg') }}" alt="" class="center">
+    <h1>Fettle</h1>
+    <p class="muted">KEV notices and follow-up for IT Security.</p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash error">{{ m }}</div>{% endfor %}{% endwith %}
+    {% if refused %}
+      <div class="flash error">Your account isn't in any of the Fettle groups in Entra. Ask IT Security to add you.</div>
+    {% endif %}
+    {% if sso %}
+      <a class="btn primary" href="{{ url_for('auth.oidc_login') }}">Sign in with Microsoft</a>
+    {% else %}
+      <p class="small muted">Entra sign-in is not configured. Set OIDC_CLIENT_ID and friends in .env (SETUP.md section 3).</p>
+    {% endif %}
+    {% if dev %}
+      <form method="post" action="{{ url_for('auth.dev_login') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Local developer sign-in</button></form>
+    {% endif %}
+  </div>
+</div>
+</body>
+</html>

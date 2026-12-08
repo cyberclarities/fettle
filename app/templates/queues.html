@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Review queues{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Review queues</h1>
+    <p>Everything that needs a person: findings past day 14, findings we can't verify, devices with no owner, and approved exceptions.</p>
+  </div>
+</div>
+<nav class="tabs" aria-label="Queues">
+  <a href="{{ url_for('queues.index', tab='security') }}" class="{{ 'on' if tab == 'security' }}">Security queue <span class="pill muted">{{ counts.security }}</span></a>
+  <a href="{{ url_for('queues.index', tab='unverified') }}" class="{{ 'on' if tab == 'unverified' }}">Can't verify <span class="pill muted">{{ counts.unverified }}</span></a>
+  <a href="{{ url_for('queues.index', tab='unmatched') }}" class="{{ 'on' if tab == 'unmatched' }}">Unmatched devices <span class="pill muted">{{ counts.unmatched }}</span></a>
+  <a href="{{ url_for('queues.index', tab='exceptions') }}" class="{{ 'on' if tab == 'exceptions' }}">Exceptions <span class="pill muted">{{ counts.exceptions }}</span></a>
+</nav>
+
+{% if tab == 'security' %}
+<p class="muted">Still open after two notices. Email has done what it can; an analyst follows up in person or on a call, and logs what was agreed.</p>
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>Person</th><th>Devices and findings</th><th>Notices</th><th>Assigned to</th><th>Conversation</th></tr></thead>
+  <tbody>{% for c in cycles %}
+    <tr>
+      <td><b>{{ c.user_name or c.user_email }}</b><div class="sub">{{ c.user_email }}</div><div class="sub">Manager: {{ c.manager_name or "none in Entra" }}</div></td>
+      <td>{% for i in c.items if i.day14_outcome == 'open' %}<div><a class="mono" href="{{ url_for('main.device', device_id=i.finding.device_id) }}">{{ i.finding.device.hostname }}</a> · <span class="mono">{{ i.finding.cve_id }}</span> {{ i.finding.age_days()|age_pill }}</div>{% endfor %}</td>
+      <td class="nowrap">{{ c.notified_at|mdshort }}, {{ c.day7_done_at|mdshort }}<div class="sub">Day 14: {{ c.day14_done_at|mdshort }}</div></td>
+      <td>
+        {% if current_user.can('work_queue') %}
+        <form method="post" action="{{ url_for('queues.assign', cycle_id=c.id) }}" class="filters">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="assigned_to" aria-label="Assign"><option value="">Unassigned</option>{% for a in analysts %}<option value="{{ a.email }}" {{ 'selected' if a.email == c.assigned_to }}>{{ a.name or a.email }}</option>{% endfor %}</select>
+          <button class="btn sm" type="submit">Save</button>
+        </form>
+        {% else %}{{ c.assigned_to or "Unassigned" }}{% endif %}
+      </td>
+      <td>
+        {% if c.conversation_note %}<div class="small prewrap">{{ c.conversation_note }}</div>{% endif %}
+        {% if current_user.can('work_queue') %}
+        <form method="post" action="{{ url_for('queues.note', cycle_id=c.id) }}" class="stack">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <textarea name="note" aria-label="What was agreed" placeholder="What was agreed, and by when"></textarea>
+          <button class="btn sm" type="submit">Log conversation</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}<tr><td colspan="5" class="empty">Nobody is in the security queue.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+
+{% elif tab == 'unverified' %}
+<p class="muted">The device hasn't checked in recently enough to prove a fix, or Spotlight expired the finding. These are never counted as remediated. A cycle leaves this queue when the device checks in and the findings are closed, or comes back as open and escalates.</p>
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>Person</th><th>Device</th><th>Why we can't verify</th><th>Last seen by Falcon</th></tr></thead>
+  <tbody>{% for c in cycles %}{% for f in c.unverified_items %}
+    <tr><td>{{ c.user_name or c.user_email }}<div class="sub">{{ c.user_email }}</div></td>
+    <td class="mono"><a href="{{ url_for('main.device', device_id=f.device_id) }}">{{ f.device.hostname }}</a></td>
+    <td><span class="pill muted">{% if f.status == 'expired' %}Expired in Spotlight{% elif f.status == 'not_seen' %}No longer reported{% elif f.suppressed %}Suppressed in Falcon{% else %}Device offline{% endif %}</span> <span class="mono small">{{ f.cve_id }}</span></td>
+    <td class="nowrap">{{ f.device.falcon_last_seen|dt }}</td></tr>
+  {% endfor %}{% else %}<tr><td colspan="4" class="empty">Nothing waiting on verification.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+
+{% elif tab == 'unmatched' %}
+<p class="muted">No owner in Oomnitza on Falcon AID or serial number. Fettle stays read-only on Oomnitza; fix the records there and the next ingest picks them up.</p>
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>Hostname in Falcon</th><th>Falcon AID</th><th>Serial</th><th>Platform</th><th>Open KEV</th><th>Last seen</th></tr></thead>
+  <tbody>{% for d in devices %}
+    <tr><td class="mono"><a href="{{ url_for('main.device', device_id=d.id) }}">{{ d.hostname or "—" }}</a></td><td class="mono small">{{ d.aid }}</td><td class="mono">{{ d.serial or "Not reported" }}</td>
+    <td>{{ d.platform or "—" }}</td><td class="mono">{{ d.findings.filter_by(status='open').count() }}</td><td class="nowrap">{{ d.falcon_last_seen|dt }}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">Every device with an open KEV finding has an owner.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% if stale %}
+<h2>Stale AIDs in Oomnitza</h2>
+<p class="muted">Matched by serial, but Oomnitza holds a different AID. Usually a reimage or sensor reinstall. Notices still go out; update the AID in Oomnitza.</p>
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>Device</th><th>Owner</th><th>AID in Falcon</th><th>AID in Oomnitza</th><th>Oomnitza asset</th></tr></thead>
+  <tbody>{% for d in stale %}
+    <tr><td class="mono"><a href="{{ url_for('main.device', device_id=d.id) }}">{{ d.hostname }}</a></td><td>{{ d.owner_name or d.owner_email }}</td><td class="mono small">{{ d.aid }}</td><td class="mono small">{{ d.oomnitza_aid or "—" }}</td><td class="mono">{{ d.oomnitza_asset_id or "—" }}</td></tr>
+  {% endfor %}</tbody>
+</table></div></section>
+{% endif %}
+
+{% else %}
+<p class="muted">An approved exception stops escalation for one CVE on one device until it ends. Record new ones from the device page.</p>
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>Device</th><th>CVE</th><th>Reason</th><th>Approved by</th><th>Ends</th><th>State</th><th></th></tr></thead>
+  <tbody>{% for e in exceptions %}
+    <tr><td class="mono"><a href="{{ url_for('main.device', device_id=e.device_id) }}">{{ e.device.hostname }}</a></td><td class="mono">{{ e.cve_id }}</td><td>{{ e.reason }}<div class="sub">Recorded by {{ e.created_by }} {{ e.created_at|mdshort }}</div></td>
+    <td>{{ e.approved_by }}</td><td class="nowrap">{{ e.expires_on|d }}</td>
+    <td>{% if e.revoked_at %}<span class="pill muted">Revoked</span>{% elif e.expires_on < today %}<span class="pill muted">Ended</span>{% else %}<span class="pill info">Active</span>{% endif %}</td>
+    <td>{% if not e.revoked_at and e.expires_on >= today and current_user.can('exception') %}
+      <form class="inline" method="post" action="{{ url_for('queues.revoke_exception', exc_id=e.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm danger" type="submit">Revoke</button></form>
+    {% endif %}</td></tr>
+  {% else %}<tr><td colspan="7" class="empty">No exceptions recorded.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endif %}
+{% endblock %}

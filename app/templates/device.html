@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ dev.hostname or dev.aid }}{% endblock %}
+{% block content %}
+<nav class="small muted" aria-label="Breadcrumb"><a href="{{ url_for('main.findings', view='device') }}">Findings</a> / By device / {{ dev.hostname or dev.aid }}</nav>
+<div class="head">
+  <div>
+    <h1 class="mono">{{ dev.hostname or dev.aid }}</h1>
+    <p>{{ dev.os_version or dev.platform or "Unknown OS" }} · last seen by Falcon {{ dev.falcon_last_seen|dt }}{% if stale %} · <span class="pill muted">not seen recently</span>{% endif %}{% if not dev.in_scope %} · <span class="pill muted">out of scope</span>{% endif %}</p>
+  </div>
+</div>
+
+<div class="row">
+  <section class="card grow1">
+    <h2>Owner</h2><div class="sub"></div>
+    <div class="kv"><span>Assigned to (Oomnitza)</span><b>{{ dev.owner_name or "No owner found" }}</b></div>
+    <div class="kv"><span>Email</span><span>{{ dev.owner_email or "—" }}</span></div>
+    <div class="kv"><span>Department</span><span>{{ dev.department or "—" }}</span></div>
+    <div class="kv"><span>Manager (Entra ID)</span><b>{{ dev.manager_name or "—" }}</b></div>
+    <div class="kv"><span>Matched by</span><span>{{ dev|match }}</span></div>
+  </section>
+  <section class="card grow1">
+    <h2>Device</h2><div class="sub"></div>
+    <div class="kv"><span>Falcon AID</span><span class="mono">{{ dev.aid }}</span></div>
+    {% if dev.stale_aid %}<div class="kv"><span>AID in Oomnitza</span><span class="mono">{{ dev.oomnitza_aid }}</span></div>{% endif %}
+    <div class="kv"><span>Serial number</span><span class="mono">{{ dev.serial or "—" }}</span></div>
+    <div class="kv"><span>Oomnitza asset</span><span class="mono">{{ dev.oomnitza_asset_id or "—" }}</span></div>
+    <div class="kv"><span>Type</span><span>{{ dev.product_type or "—" }}</span></div>
+  </section>
+  <section class="card grow2">
+    <h2>Notice history</h2><div class="sub"></div>
+    {% for c in cycles %}
+      <div class="tl">
+        <div class="s"><span class="dot {{ 'done' if c.notified_at else 'now' }}"></span><div class="b"><b>Wave {{ c.wave.number }} · day 0 notice</b><span>{% if c.notified_at %}{{ c.notified_at|dt }} to {{ c.user_email }}{% else %}Dry run, awaiting release{% endif %}</span></div></div>
+        {% if c.notified_at %}
+        <div class="s"><span class="dot {{ 'done' if c.day7_done_at else 'now' }}"></span><div class="b"><b>Day 7 · re-check{% if c.day14_due %} and second notice, manager copied{% endif %}</b><span>{{ (c.day7_done_at or c.day7_due)|dt }}</span></div></div>
+        {% endif %}
+        {% if c.day14_due %}
+        <div class="s"><span class="dot {{ 'done' if c.day14_done_at else 'now' }}"></span><div class="b"><b>Day 14 · re-check</b><span>{{ (c.day14_done_at or c.day14_due)|dt }}</span></div></div>
+        {% endif %}
+        <div class="s"><span class="dot {{ 'done' if c.stage in ('closed','cancelled') }}"></span><div class="b"><b>Now</b><span>{{ c|stage }}{% if c.assigned_to %} · with {{ c.assigned_to }}{% endif %}</span></div></div>
+      </div>
+      {% for n in c.notices if n.kind in ('first', 'second') %}<a class="small" href="{{ url_for('waves.notice', notice_id=n.id) }}">View {{ n.kind }} notice</a>{% if not loop.last %} · {% endif %}{% endfor %}
+    {% else %}
+      <p class="muted">No notices yet.{% if dev.owner_email %} This device's owner will be included in the next wave that covers their oldest finding.{% endif %}</p>
+    {% endfor %}
+  </section>
+</div>
+
+<section class="card flush">
+  <div class="head pad-head"><h2>KEV findings on this device</h2></div>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>CVE</th><th>Product</th><th>Step in the notice</th><th>First detected</th><th>Age</th><th>CISA due</th><th>Status now</th>{% if current_user.can('exception') %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for f in findings %}
+      <tr>
+        <td class="mono nowrap">{{ f.cve_id }}</td>
+        <td>{{ f.product or "—" }}</td>
+        <td>{{ f.remediation or "—" }}</td>
+        <td class="nowrap">{{ f.first_detected|d }}</td>
+        <td>{{ f.age_days()|age_pill }}</td>
+        <td class="nowrap muted">{{ f.cisa_due_date|d if f.cisa_due_date else "—" }}</td>
+        <td>{{ f.outcome_now|outcome }}</td>
+        {% if current_user.can('exception') %}<td><a class="btn sm" href="#exc">Exception</a></td>{% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="empty">No open KEV findings on this device.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+{% if current_user.can('exception') and findings %}
+<section class="card" id="exc">
+  <h2>Record an exception</h2>
+  <p>Stops escalation for one CVE on this device until the end date. It shows on every report. 180 days at most.</p>
+  <form method="post" action="{{ url_for('queues.add_exception') }}" class="formgrid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="device_id" value="{{ dev.id }}">
+    <input type="hidden" name="back" value="{{ url_for('main.device', device_id=dev.id) }}">
+    <label class="lbl">CVE<select name="cve_id">{% for f in findings %}<option>{{ f.cve_id }}</option>{% endfor %}</select></label>
+    <label class="lbl">Approved by<input type="text" name="approved_by" placeholder="Name and role" required></label>
+    <label class="lbl">Ends on<input type="date" name="expires_on" required></label>
+    <label class="lbl wide">Reason<input type="text" name="reason" placeholder="e.g. vendor fix due in January; add-in breaks on the fixed build" required></label>
+    <button class="btn primary" type="submit">Record exception</button>
+  </form>
+</section>
+{% endif %}
+
+{% if exceptions %}
+<section class="card flush">
+  <div class="head pad-head"><h2>Exceptions</h2></div>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>CVE</th><th>Reason</th><th>Approved by</th><th>Ends</th><th>State</th></tr></thead>
+    <tbody>{% for e in exceptions %}
+      <tr><td class="mono">{{ e.cve_id }}</td><td>{{ e.reason }}</td><td>{{ e.approved_by }}</td><td class="nowrap">{{ e.expires_on|d }}</td>
+      <td>{% if e.revoked_at %}<span class="pill muted">Revoked</span>{% elif e.expires_on < today %}<span class="pill muted">Ended</span>{% else %}<span class="pill info">Active</span>{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+<p class="small muted">Containment is not part of version 1. It will be evaluated about 90 days after go-live, with a second approver and the exception check.</p>
+{% endblock %}

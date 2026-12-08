@@ -1,0 +1,20 @@
+Hi {{ first_name }},
+
+{% if kind == "first" -%}
+Our security monitoring found updates missing on {% if groups|length == 1 %}your device, {{ groups[0].device.hostname }}{% else %}{{ groups|length }} of your devices{% endif %}. They fix weaknesses that attackers are using right now, so we're asking you to take care of them this week.
+{%- else -%}
+A week ago we asked you to install some updates. {% if fixed %}Thank you for the ones already done. {% endif %}The ones below are still missing, so we've copied {{ cycle.manager_name or "your manager" }} to help make room for them this week.
+{%- endif %}
+{% for g in groups %}
+{% if groups|length > 1 %}{{ g.device.hostname }}: what to do{% else %}What to do{% endif %}
+{% for step, items in g.steps.items() %}  {{ loop.index }}. {{ step }}.
+{% endfor %}{% if not g.says_restart %}  {{ g.steps|length + 1 }}. Restart when the updates ask you to.
+{% endif %}
+{% endfor %}
+We'll check again on {{ recheck_on|md if recheck_on else "the next review" }}. If everything is done by then, you don't need to do anything else.
+
+Need a hand? Reply to this email and it goes straight to {{ servicedesk }}.
+
+IT Security
+
+This message never asks you to sign in or click a link. If an email claiming to be from us does, report it.

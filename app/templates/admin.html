@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="head">
+  <div><h1>Admin</h1><p>Connections, jobs, failed notices and who can sign in.</p></div>
+  {% if current_user.can('ingest') %}
+  <div class="filters">
+    <form class="inline" method="post" action="{{ url_for('admin.run', job='ingest') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Run ingest now</button></form>
+    <form class="inline" method="post" action="{{ url_for('admin.run', job='review') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Run reviews now</button></form>
+  </div>
+  {% endif %}
+</div>
+
+<div class="row">
+  <section class="card grow2">
+    <h2>Connections</h2><div class="sub"></div>
+    {% for name, ok, detail in status %}
+      <div class="kv"><span>{{ name }}</span><span>{% if ok %}<span class="pill ok">Ready</span>{% else %}<span class="pill warn">Not ready</span>{% endif %} <span class="small muted">{{ detail }}</span></span></div>
+    {% endfor %}
+    {% if current_user.can('settings') %}
+    <div class="filters pad-top">
+      {% for t, label in [('falcon','Test Falcon'), ('oomnitza','Test Oomnitza'), ('graph','Test Graph sign-in'), ('mail','Send test notice to me')] %}
+      <form class="inline" method="post" action="{{ url_for('admin.test', name=t) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm" type="submit">{{ label }}</button></form>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  <section class="card grow1">
+    <h2>Schedule</h2><div class="sub"></div>
+    {% for job, when in next_runs.items() %}<div class="kv"><span>{{ job }}</span><span>{{ when.strftime('%a %b %d %H:%M %Z') if when else "—" }}</span></div>
+    {% else %}<p class="muted">The scheduler is off (SCHEDULER_ENABLED=false).</p>{% endfor %}
+  </section>
+</div>
+
+<section class="card flush">
+  <div class="head pad-head"><h2>Recent runs</h2></div>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>Job</th><th>Started</th><th>By</th><th>Result</th><th>Records</th><th>Message</th></tr></thead>
+    <tbody>{% for r in runs %}
+      <tr><td>{{ r.job }}</td><td class="nowrap">{{ r.started_at|dt }}</td><td>{{ r.triggered_by or "" }}</td>
+      <td>{% if r.ok %}<span class="pill ok">OK</span>{% elif r.ok is none %}<span class="pill muted">Running</span>{% else %}<span class="pill bad">Failed</span>{% endif %}</td>
+      <td class="mono">{{ r.records or 0 }}</td><td class="small">{{ r.message or "" }}</td></tr>
+    {% else %}<tr><td colspan="6" class="empty">Nothing has run yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+
+{% if failed %}
+<section class="card flush">
+  <div class="head pad-head"><h2>Failed notices</h2></div>
+  <div class="scroll"><table class="t">
+    <thead><tr><th>Built</th><th>Kind</th><th>To</th><th>Error</th><th></th></tr></thead>
+    <tbody>{% for n in failed %}
+      <tr><td class="nowrap">{{ n.created_at|dt }}</td><td>{{ n.kind }}</td><td>{{ n.to_addrs }}</td><td class="small">{{ n.error }}</td>
+      <td>{% if current_user.can('settings') %}<form class="inline" method="post" action="{{ url_for('admin.retry', notice_id=n.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm" type="submit">Retry</button></form>{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
+<div class="row">
+  <section class="card flush grow1">
+    <div class="head pad-head"><h2>People who have signed in</h2></div>
+    <div class="scroll"><table class="t">
+      <thead><tr><th>Person</th><th>Role (from Entra group)</th><th>Last sign-in</th><th></th></tr></thead>
+      <tbody>{% for u in users %}
+        <tr><td>{{ u.name or "" }}<div class="sub">{{ u.email }}</div></td><td>{{ u.role }}</td><td class="nowrap">{{ u.last_login|dt }}</td>
+        <td>{% if current_user.can('settings') and u.id != current_user.id %}<form class="inline" method="post" action="{{ url_for('admin.toggle_user', user_id=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm {{ 'danger' if u.active }}" type="submit">{{ "Deactivate" if u.active else "Reactivate" }}</button></form>{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="card flush grow1">
+    <div class="head pad-head"><h2>Recent activity</h2><a class="small" href="{{ url_for('reports.audit_csv') }}">Full log CSV</a></div>
+    <div class="scroll"><table class="t">
+      <thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead>
+      <tbody>{% for e in events %}
+        <tr><td class="nowrap">{{ e.at|dt }}</td><td>{{ e.actor }}</td><td>{{ e.action }}<div class="sub">{{ e.detail or "" }}</div></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+{% endblock %}

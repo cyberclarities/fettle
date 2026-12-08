@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Dashboard</h1>
+    <p>CISA KEV findings on managed devices, from CrowdStrike Spotlight, matched to owners in Oomnitza.</p>
+  </div>
+  <div class="filters">
+    <span class="muted small">Last ingest {{ runs.spotlight.started_at|dt if runs.spotlight else "never" }}{% if runs.spotlight and not runs.spotlight.ok %} · <span class="pill bad">failed</span>{% endif %}</span>
+    {% if current_user.can('ingest') %}
+    <form class="inline" method="post" action="{{ url_for('admin.run', job='ingest') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Run ingest now</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><span class="l">Open KEV findings</span><span class="v">{{ kpis.open|num }}</span><span class="n">On {{ kpis.devices|num }} devices</span></div>
+  <div class="kpi"><span class="l">People in a notice cycle</span><span class="v">{{ kpis.notified|num }}</span><span class="n">Notified, not yet closed</span></div>
+  <div class="kpi info"><span class="l">Reviews due today</span><span class="v">{{ kpis.reviews_due|num }}</span><span class="n">Day 7 and day 14</span></div>
+  <div class="kpi bad"><span class="l">In security queue</span><span class="v">{{ kpis.security|num }}</span><span class="n">Still open past day 14</span></div>
+  <div class="kpi warn"><span class="l">Unmatched devices</span><span class="v">{{ kpis.unmatched|num }}</span><span class="n">No owner in Oomnitza</span></div>
+</div>
+
+<div class="row">
+  <section class="card grow3">
+    <h2>Open KEV findings by age</h2>
+    <p>Days since Spotlight first detected the finding on the device</p>
+    <div class="bars">
+      {% for b in buckets %}
+      <a class="bar" href="{{ url_for('main.findings', age=b.key) }}">
+        <span class="l">{{ b.label }}</span>
+        <span class="t"><span class="f {{ b.cls }} w{{ (b.pct // 5) * 5 }}"></span></span>
+        <span class="n">{{ b.n|num }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="small muted mt">Rollout goes oldest first. A person's oldest finding sets their wave, and their notice lists every KEV finding they have.</p>
+  </section>
+  <section class="card grow2">
+    <div class="head"><h2>Waves</h2><a href="{{ url_for('waves.index') }}" class="small">Notices &amp; waves</a></div>
+    {% for w in waves %}
+      <div class="kv"><span><b>Wave {{ w.number }}</b> · {{ w.bucket|bucket_label }}<br><span class="small">{{ w.cycles.count() }} people · {% if w.released_at %}sent {{ w.released_at|mdshort }}{% else %}prepared {{ w.prepared_at|mdshort }}{% endif %}</span></span>
+      <span>{% if w.status == 'prepared' %}<span class="pill warn">Dry run ready</span>{% elif w.status == 'released' %}<span class="pill info">In review</span>{% elif w.status == 'complete' %}<span class="pill ok">Complete</span>{% else %}<span class="pill muted">{{ w.status|capitalize }}</span>{% endif %}</span></div>
+    {% else %}
+      <p class="muted">No waves yet. Start with the oldest bucket on the Notices &amp; waves page.</p>
+    {% endfor %}
+  </section>
+</div>
+
+<div class="row">
+  <section class="card grow2">
+    {% if results %}
+      <h2>Wave {{ results.wave.number }} results</h2>
+      <p>{{ results.people }} people · {{ results.wave.bucket|bucket_label }}</p>
+      <div class="kv"><span>Closed (fixed or excepted)</span><b class="mono">{{ results.closed }}</b></div>
+      <div class="kv"><span>Still open, in security queue</span><b class="mono">{{ results.security_queue }}</b></div>
+      <div class="kv"><span>Can't verify (offline or expired)</span><b class="mono">{{ results.unverified }}</b></div>
+      <div class="kv"><span>Still in progress</span><b class="mono">{{ results.in_progress }}</b></div>
+      <p class="mt"><a href="{{ url_for('queues.index') }}">Open review queues</a></p>
+    {% else %}
+      <h2>Review results</h2><p>Results appear here after a wave's first day 7 review.</p>
+    {% endif %}
+  </section>
+  <section class="card grow3 flush">
+    <div class="head pad-head"><h2>Most widespread KEV CVEs</h2><a class="small" href="{{ url_for('main.findings') }}">All findings</a></div>
+    <div class="scroll"><table class="t">
+      <thead><tr><th>CVE</th><th>Product</th><th>Devices</th><th>Oldest open</th><th>Fix available</th></tr></thead>
+      <tbody>
+      {% for c in cves %}
+        <tr><td class="mono"><a href="{{ url_for('main.findings', q=c.cve) }}">{{ c.cve }}</a></td><td>{{ c.product or "—" }}</td><td class="mono">{{ c.devices }}</td><td>{{ c.oldest|age_pill }}</td><td>{{ "Yes" if c.fix else "No" }}</td></tr>
+      {% else %}
+        <tr><td colspan="5" class="empty">No open KEV findings. Run an ingest, or enjoy it.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+</div>
+{% endblock %}

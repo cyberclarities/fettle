@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Fettle</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/favicon.ico') }}" sizes="48x48">
+<link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+<link rel="manifest" href="{{ url_for('static', filename='icons/site.webmanifest') }}">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="stylesheet" href="{{ url_for('static', filename='fettle.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+{% set nc = nav_counts() %}
+<div class="shell">
+<aside class="side">
+  <a class="brand" href="{{ url_for('main.dashboard') }}">
+    <img src="{{ url_for('static', filename='icons/fettle-icon.svg') }}" alt="">
+    <div><b>Fettle</b><span>KEV remediation · v{{ fettle_version }}</span></div>
+  </a>
+  <nav class="nav" aria-label="Main">
+    {% set ep = request.endpoint or '' %}
+    <a href="{{ url_for('main.dashboard') }}" class="{{ 'on' if ep == 'main.dashboard' }}">Dashboard</a>
+    <a href="{{ url_for('main.findings') }}" class="{{ 'on' if ep in ('main.findings', 'main.device') }}">Findings</a>
+    <a href="{{ url_for('waves.index') }}" class="{{ 'on' if ep.startswith('waves.') }}">Notices &amp; waves {% if nc.prepared %}<span class="badge">{{ nc.prepared }}</span>{% endif %}</a>
+    <a href="{{ url_for('queues.index') }}" class="{{ 'on' if ep.startswith('queues.') }}">Review queues {% if nc.security %}<span class="badge">{{ nc.security }}</span>{% endif %}</a>
+    <a href="{{ url_for('reports.index') }}" class="{{ 'on' if ep.startswith('reports.') }}">Reports</a>
+    <a href="{{ url_for('admin.index') }}" class="{{ 'on' if ep.startswith('admin.') }}">Admin</a>
+  </nav>
+  <div class="side-foot">
+    {% block sidefoot %}{% endblock %}
+    <div><span>Signed in with Entra</span><b>{{ current_user.name or current_user.email }} · {{ current_user.role }}</b></div>
+    <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="linkbtn" type="submit">Sign out</button></form>
+  </div>
+</aside>
+<main class="main">
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}
+  <div class="flash {{ 'error' if cat == 'error' else 'ok' }}" role="status">{{ m }}</div>
+  {% endfor %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+## Fettle behind Stile, the shared Nginx proxy (~/source/stile).
+##
+## Turned on from .env:
+##
+##   COMPOSE_FILE=docker-compose.yml:docker-compose.nginx.yml
+##
+## Joins web to Stile's network as "fettle-web", which is what FETTLE_UPSTREAM
+## in stile/.env points at (add-service.sh writes that line). Start Stile first;
+## it owns the network this file joins.
+
+services:
+
+  web:
+    networks:
+      fettle_net:
+      stile_net:
+        aliases: [fettle-web]
+
+networks:
+  stile_net:
+    external: true
+    name: ${STILE_NETWORK:-stile_net}

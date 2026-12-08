@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Findings{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Findings</h1>
+    <p>Group by CVE to see how widespread a problem is, or by device to see who needs to act.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Group findings by">
+    <a href="{{ url_for('main.findings', view='cve', age=age, platform=platform, q=term) }}" class="{{ 'on' if view == 'cve' }}">By CVE</a>
+    <a href="{{ url_for('main.findings', view='device', age=age, platform=platform, q=term) }}" class="{{ 'on' if view == 'device' }}">By device</a>
+  </div>
+</div>
+
+<form class="card filters" method="get" action="{{ url_for('main.findings') }}">
+  <input type="hidden" name="view" value="{{ view }}">
+  <span class="pill info">CISA KEV only</span>
+  <div class="chips" role="group" aria-label="Age since first detected">
+    <span class="small muted"><b>Age</b></span>
+    <a class="chip {{ 'on' if not age }}" href="{{ url_for('main.findings', view=view, platform=platform, q=term) }}">All</a>
+    {% for a in ages %}
+    <a class="chip {{ 'on' if age == a }}" href="{{ url_for('main.findings', view=view, age=a, platform=platform, q=term) }}">{{ a|bucket_label }}</a>
+    {% endfor %}
+  </div>
+  {% if age %}<input type="hidden" name="age" value="{{ age }}">{% endif %}
+  <label class="small muted"><b>Platform</b>
+    <select name="platform"><option value="">All</option>{% for p in platforms %}<option {{ 'selected' if p == platform }}>{{ p }}</option>{% endfor %}</select>
+  </label>
+  <input type="search" name="q" value="{{ term }}" placeholder="Search CVE, product, device or person" aria-label="Search findings">
+  <button class="btn sm" type="submit">Apply</button>
+</form>
+
+{% if view == 'device' %}
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>Device</th><th>Owner (Oomnitza)</th><th>Manager (Entra)</th><th>Matched by</th><th>KEV findings</th><th>Oldest</th><th>Notice status</th></tr></thead>
+  <tbody>
+  {% for r in devices %}{% set d = r.device %}
+    <tr>
+      <td class="mono nowrap"><a href="{{ url_for('main.device', device_id=d.id) }}">{{ d.hostname or d.aid[:12] }}</a><div class="sub">{{ d.os_version or d.platform or "" }}</div></td>
+      <td>{{ d.owner_name or ("No owner found" if not d.owner_email else "") }}<div class="sub">{{ d.owner_email or "" }}</div></td>
+      <td>{{ d.manager_name or "—" }}</td>
+      <td>{{ d|match }}</td>
+      <td class="mono">{{ r.count }}</td>
+      <td>{{ r.oldest|age_pill }}</td>
+      <td>{% if r.cycle %}{{ r.cycle|stage }}{% elif not d.owner_email %}<span class="pill bad">Unmatched queue</span>{% else %}<span class="pill muted">Waiting for a wave</span>{% endif %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="empty">No devices match these filters.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></section>
+{% else %}
+<section class="card flush"><div class="scroll"><table class="t">
+  <thead><tr><th>CVE</th><th>Product and the step people are given</th><th>Devices</th><th>People</th><th>Oldest open</th><th>CISA due</th><th>Fix available</th></tr></thead>
+  <tbody>
+  {% for c in cves %}
+    <tr>
+      <td class="mono nowrap"><a href="{{ url_for('main.findings', view='device', q=c.cve) }}">{{ c.cve }}</a></td>
+      <td><b>{{ c.product or "—" }}</b><div class="sub">{{ c.step or "No remediation from Spotlight yet" }}</div></td>
+      <td class="mono">{{ c.devices }}</td>
+      <td class="mono">{{ c.users }}</td>
+      <td>{{ c.oldest|age_pill }}</td>
+      <td class="nowrap muted">{{ c.due|d if c.due else "—" }}</td>
+      <td>{{ "Yes" if c.fix else "No" }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="empty">No open KEV findings match these filters.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div></section>
+{% endif %}
+<p class="small muted">Age is days since Spotlight first detected the finding on the device. Devices are matched to owners by Falcon AID first, then by serial number.</p>
+{% endblock %}

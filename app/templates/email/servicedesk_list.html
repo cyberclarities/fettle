@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><body style="margin:0;padding:0">
+<div style="max-width:900px;margin:0 auto;padding:24px;font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#17202C">
+<p style="margin:0 0 12px">Security notices sent {{ since|md }} to {{ now|md }}: {{ rows|length }}. People may call about these. Each row is what we asked them to do.</p>
+{% if rows %}
+<table style="border-collapse:collapse;width:100%;font-size:13px">
+<tr style="text-align:left;color:#5B6675"><th style="padding:6px 8px;border-bottom:1px solid #E3E8EF">Person</th><th style="padding:6px 8px;border-bottom:1px solid #E3E8EF">Notice</th><th style="padding:6px 8px;border-bottom:1px solid #E3E8EF">Device</th><th style="padding:6px 8px;border-bottom:1px solid #E3E8EF">Steps asked</th></tr>
+{% for r in rows %}{% for g in r.groups %}
+<tr><td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;vertical-align:top">{{ r.cycle.user_name or r.cycle.user_email }}<br><span style="color:#5B6675">{{ r.cycle.user_email }}</span></td>
+<td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;vertical-align:top">{{ "First" if r.notice.kind == "first" else "Second (manager copied)" }}<br><span style="color:#5B6675">{{ r.notice.created_at|mdshort }}</span></td>
+<td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;vertical-align:top">{{ g.device.hostname }}</td>
+<td style="padding:6px 8px;border-bottom:1px solid #EEF1F5;vertical-align:top">{% for step in g.steps %}{{ step }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+{% endfor %}{% endfor %}
+</table>
+{% endif %}
+<p style="margin:16px 0 0;color:#5B6675;font-size:12px">From Fettle. Replies to notices come to this mailbox.</p>
+</div></body></html>

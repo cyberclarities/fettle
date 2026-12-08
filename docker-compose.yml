@@ -1,0 +1,86 @@
+## FETTLE — KEV notices and follow-up
+##
+## Access: https://{SERVER_NAME}:9443, through Stile (~/source/stile).
+##
+## Fettle has no proxy of its own. It is never published on a host port: the
+## web container is reachable only over Docker's network, by Stile, which owns
+## TLS. COMPOSE_FILE in .env loads docker-compose.nginx.yml to join stile_net.
+##
+## Usage:
+##   start Stile first, and add Fettle to it once:
+##     cd ~/source/stile && ./add-service.sh fettle 9443 5000
+##   then here:
+##     cp .env.example .env && nano .env
+##     (place the Graph certificate PEM at secrets/graph.pem; see SETUP.md)
+##     docker compose up --build -d
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: fettle_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fettle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-fettle}
+      FETTLE_DB_USER: ${FETTLE_DB_USER:-fettle_app}
+      FETTLE_DB_PASSWORD: ${FETTLE_DB_PASSWORD:?FETTLE_DB_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/postgres-init:/docker-entrypoint-initdb.d:ro
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    networks:
+      - fettle_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fettle} -d ${POSTGRES_DB:-fettle}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: fettle_web
+    restart: unless-stopped
+    expose:
+      - "${PORT:-5000}"
+    env_file:
+      - .env
+    environment:
+      - PORT=${PORT:-5000}
+      # The app role, never the Postgres superuser.
+      - DATABASE_URL=postgresql://${FETTLE_DB_USER:-fettle_app}:${FETTLE_DB_PASSWORD}@postgres/${POSTGRES_DB:-fettle}
+      - GRAPH_CERT_PATH=/run/secrets/graph_cert
+    secrets:
+      - graph_cert
+    # Holds the CrowdStrike, Oomnitza and Graph credentials. Non-root, no
+    # capabilities, unprivileged port.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 1g
+    networks:
+      - fettle_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+secrets:
+  # Private key and certificate in one PEM, for Graph mail. Mounted read-only
+  # at /run/secrets/graph_cert; never baked into the image or put in .env.
+  graph_cert:
+    file: ./secrets/graph.pem
+
+networks:
+  fettle_net:
+    name: fettle_net
+
+volumes:
+  postgres_data:
+    name: fettle_postgres_data

@@ -1,0 +1,30 @@
+# Secrets. .env.example is the tracked template; secrets/ holds the Graph PEM.
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/
+backups/
+*.sql
+*.sql.gz
+*.log
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
