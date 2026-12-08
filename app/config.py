@@ -78,7 +78,7 @@ class Config:
         c["SESSION_REFRESH_EACH_REQUEST"] = True
         c["PREFERRED_URL_SCHEME"] = os.environ.get("PREFERRED_URL_SCHEME", "https")
         c["WTF_CSRF_ENABLED"] = True
-        c["BASE_URL"] = os.environ.get("BASE_URL", "https://localhost:9443")
+        c["BASE_URL"] = os.environ.get("BASE_URL", "https://localhost:5443")
         c["AUTO_UPGRADE_DB"] = _bool("AUTO_UPGRADE_DB", "true")
 
         # ── Sign-in: Entra ID (OIDC) ────────────────────────────────────────

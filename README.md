@@ -59,7 +59,7 @@ From Entra group membership at each sign-in. Someone in none of the four groups 
 
 ## Running it
 
-See **SETUP.md**. In short: add Fettle to Stile on port 9443, fill in `.env`, put the Graph
+See **SETUP.md**. In short: add Fettle to Stile on port 5443, fill in `.env`, put the Graph
 certificate in `secrets/graph.pem`, `docker compose up --build -d`. Mail stays off
 (`MAIL_ENABLED=false`) until you turn it on: notices are built and logged, and nothing leaves.
 

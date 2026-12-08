@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Product** | Fettle, self-hosted KEV notice and follow-up service |
-| **Version** | 0.1.1 (`VERSION`) |
+| **Version** | 0.1.2 (`VERSION`). Components unchanged from 0.1.1; 0.1.2 moves Fettle to port 5443 |
 | **Publisher** | Not stated yet. Cairn and Skerry name Cyberclarities; owner to confirm for Fettle |
 | **Product license** | **None declared.** There is no `LICENSE` file. Cairn and Skerry use PolyForm Noncommercial 1.0.0; owner to decide |
 | **Source state** | First release, not yet under version control: the 74 files in `~/source/fettle` on 2026-12-08 |
@@ -105,7 +105,7 @@ Two images run in the deployed stack. Fettle has no proxy container of its own.
 |---|---|---|---|---|---|
 | `python` | `3.12-alpine3.24` (Dockerfile) | Python 3.12.16 (2026-10-25) on Alpine 3.24 | Alpine 3.24 to 2028-06-01; Python 3.12 security fixes only, to October 2028 | Base for the Fettle application image | PSF-2.0 over Alpine/musl (MIT) |
 | `postgres` | `16-alpine` (compose) | PostgreSQL 16.16 (2026-11-12) | PostgreSQL 16 to 2028-11-09 | Notice log, audit evidence, findings, cycles | PostgreSQL License |
-| `nginxinc/nginx-unprivileged` | `stable-alpine` (Stile's Dockerfile) | Not recorded: built on the server from a floating tag | nginx stable line | TLS termination and routing on port 9443. Built and versioned in the Stile repository, not this one | BSD-2-Clause |
+| `nginxinc/nginx-unprivileged` | `stable-alpine` (Stile's Dockerfile) | Not recorded: built on the server from a floating tag | nginx stable line | TLS termination and routing on port 5443. Built and versioned in the Stile repository, not this one | BSD-2-Clause |
 
 `postgres:16-alpine` is a floating tag. PostgreSQL 16.16, released 2026-11-12, was part of an update that closed 52 security vulnerabilities across supported versions. A fresh install of Fettle pulls it; an existing host is only as current as its last `docker compose pull`.
 
@@ -193,7 +193,7 @@ Two carry obligations beyond attribution, and neither is triggered today. psycop
 6. **Tests ran on Python 3.13, not the production image.** The first `docker compose build` on the host is the first run on Python 3.12 Alpine.
 7. **SPDX manifest not made with Cairn's tool.** For a manifest made the same way as Cairn's, on the host:
    ```
-   sbom-tool generate -b ~/source/fettle -bc ~/source/fettle -pn Fettle -pv 0.1.1 -ps Cyberclarities -nsb https://cyberclarities.example/fettle -mi SPDX:3.0
+   sbom-tool generate -b ~/source/fettle -bc ~/source/fettle -pn Fettle -pv 0.1.2 -ps Cyberclarities -nsb https://cyberclarities.example/fettle -mi SPDX:3.0
    ```
    (Set `-ps` and `-nsb` to the real publisher and namespace.) That replaces `_manifest/spdx_3.0/`.
 

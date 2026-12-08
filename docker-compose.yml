@@ -1,6 +1,6 @@
 ## FETTLE — KEV notices and follow-up
 ##
-## Access: https://{SERVER_NAME}:9443, through Stile (~/source/stile).
+## Access: https://{SERVER_NAME}:5443, through Stile (~/source/stile).
 ##
 ## Fettle has no proxy of its own. It is never published on a host port: the
 ## web container is reachable only over Docker's network, by Stile, which owns
@@ -8,7 +8,7 @@
 ##
 ## Usage:
 ##   start Stile first, and add Fettle to it once:
-##     cd ~/source/stile && ./add-service.sh fettle 9443 5000
+##     cd ~/source/stile && ./add-service.sh fettle 5443 5000
 ##   then here:
 ##     cp .env.example .env && nano .env
 ##     (place the Graph certificate PEM at secrets/graph.pem; see SETUP.md)

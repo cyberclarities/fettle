@@ -5,11 +5,12 @@ Admin > Connections shows what's ready, and each connection has a Test button.
 
 ## 1. Stile
 
-Fettle has no proxy of its own; Stile serves it on 9443.
+Fettle has no proxy of its own; Stile serves it on 5443. (6443 to 8443 are Plumb, Cairn and
+Skerry; 9443 is Portainer on this host.)
 
 ```sh
 cd ~/source/stile
-./add-service.sh fettle 9443 5000
+./add-service.sh fettle 5443 5000
 nano .env                    # set FETTLE_SERVER_NAME to what people type
 docker compose up -d --build
 ```
@@ -30,7 +31,7 @@ with no superuser rights; `deploy/postgres-init/10-fettle-app-role.sh` creates i
 ## 3. Entra sign-in (app registration "Fettle sign-in")
 
 1. Entra ID > App registrations > New. Single tenant.
-2. Redirect URI (Web): `https://<SERVER_NAME>:9443/auth/oidc/callback`
+2. Redirect URI (Web): `https://<SERVER_NAME>:5443/auth/oidc/callback`
 3. Certificates & secrets: a client secret -> `OIDC_CLIENT_SECRET`.
 4. Token configuration > Add groups claim > Security groups, emitted as Group ID.
 5. Create four security groups (admin, analyst, service desk, viewer) and put their object IDs in
