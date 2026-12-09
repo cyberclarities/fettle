@@ -24,14 +24,18 @@ FACETS = ("cve", "host_info", "remediation")
 MAX_LIMIT = 5000
 HOSTS_BATCH = 100
 
-# Open, reopened and expired KEV findings. Expired stays in: Spotlight drops an
-# expired finding from the API three days later, and without this pull Fettle
-# could not tell "host went quiet" from "patched".
-OPEN_FILTER = "cve.is_cisa_kev:true+status:['open','reopen','expired']"
+# Open, reopened and expired findings in scope. Expired stays in: Spotlight
+# drops an expired finding from the API three days later, and without this
+# pull Fettle could not tell "host went quiet" from "patched".
+def open_filter(scope_fql="cve.is_cisa_kev:true"):
+    return f"status:['open','reopen','expired']+{scope_fql}"
 
 
-def closed_filter(since):
-    return f"cve.is_cisa_kev:true+status:'closed'+updated_timestamp:>'{since.strftime('%Y-%m-%dT%H:%M:%SZ')}'"
+def closed_filter(since, scope_fql="cve.is_cisa_kev:true"):
+    return f"status:'closed'+updated_timestamp:>'{since.strftime('%Y-%m-%dT%H:%M:%SZ')}'+{scope_fql}"
+
+
+OPEN_FILTER = open_filter()
 
 
 class SpotlightError(RuntimeError):

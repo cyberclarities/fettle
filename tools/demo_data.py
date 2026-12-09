@@ -33,6 +33,11 @@ CVES = [("CVE-2023-4863", "Google Chrome 116", "Update Google Chrome to the late
         ("CVE-2023-41064", "macOS 13.4", "Install the latest macOS update from System Settings"),
         ("CVE-2024-4947", "Google Chrome 124", "Update Google Chrome to the latest version and relaunch it")]
 
+# Invented CVE numbers: these are made-up non-KEV findings for the demo only.
+NON_KEV = [("CVE-2026-90001", "Adobe Acrobat Reader 24", "Update Adobe Acrobat Reader from Help, then Check for Updates", "CRITICAL"),
+           ("CVE-2026-90002", "Zoom Workplace 6.1", "Update Zoom from its menu: Check for Updates", "HIGH"),
+           ("CVE-2026-90003", "7-Zip 23.01", "Contact the Service Desk to update 7-Zip", "HIGH")]
+
 
 def main():
     app = create_app()
@@ -58,7 +63,14 @@ def main():
                 n += 1
                 db.session.add(Finding(spotlight_id=f"demo-{n}", device=dev, cve_id=cve, product=product,
                                        remediation=step, fix_available=True, status="open", is_kev=True,
+                                       severity="HIGH",
                                        first_detected=now - timedelta(days=rnd.choice([8, 22, 41, 63, 77, 104, 118, 131, 142]))))
+            # Non-KEV Critical and High findings: only seen once an admin widens the scope.
+            for cve, product, step, sev in rnd.sample(NON_KEV, k=rnd.randint(0, 2)):
+                n += 1
+                db.session.add(Finding(spotlight_id=f"demo-{n}", device=dev, cve_id=cve, product=product,
+                                       remediation=step, fix_available=True, status="open", is_kev=False,
+                                       severity=sev, first_detected=now - timedelta(days=rnd.choice([12, 35, 70, 95]))))
         for j in range(3):
             dev = Device(aid=f"orphan{j}{'b' * 26}"[:32], hostname=f"WS-LAB-{j + 14:03d}", platform="Windows",
                          product_type="Workstation", falcon_last_seen=now - timedelta(days=1), in_scope=True)
@@ -66,9 +78,10 @@ def main():
             n += 1
             db.session.add(Finding(spotlight_id=f"demo-{n}", device=dev, cve_id="CVE-2023-4863",
                                    product="Google Chrome 116", remediation=CVES[0][2], status="open",
+                                   is_kev=True, severity="HIGH",
                                    first_detected=now - timedelta(days=63)))
         db.session.commit()
-        print(f"Demo data: {len(PEOPLE) + 3} devices, {n} open KEV findings.")
+        print(f"Demo data: {len(PEOPLE) + 3} devices, {n} open findings (KEV plus some non-KEV High and Critical).")
 
 
 if __name__ == "__main__":

@@ -32,6 +32,25 @@
   </section>
 </div>
 
+<section class="card">
+  <h2>Finding scope</h2>
+  <p>Now: <b>{{ scope.label }}</b>{% if scope.key != 'kev' %}, Critical and High by {{ scope.source }}{% endif %}.{% if scope.changed_by %} Set by {{ scope.changed_by }}, {{ scope.changed_at|dt }}.{% endif %} KEV always comes from CrowdStrike's CISA KEV flag.</p>
+  <div class="kv"><span>Open KEV findings</span><b class="mono">{{ scope.kev_open|num }}</b></div>
+  <div class="kv"><span>KEV older than 30 days</span><b class="mono">{{ scope.kev_over_30|num }}</b></div>
+  <div class="kv"><span>KEV older than 120 days</span><b class="mono">{{ scope.kev_over_120|num }}</b></div>
+  {% if current_user.can('settings') %}
+  <form method="post" action="{{ url_for('admin.scope') }}" class="filters pad-top">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="small muted"><b>Scope</b>
+      <select name="scope">{% for key, label in scope.options.items() %}<option value="{{ key }}" {{ 'selected' if key == scope.key }}>{{ label }}</option>{% endfor %}</select>
+    </label>
+    <label class="small"><input type="checkbox" name="confirm" value="yes" required> I've checked the KEV numbers above</label>
+    <button class="btn" type="submit">Change scope</button>
+  </form>
+  <p class="small muted">Widening adds High and Critical to the next ingest and to new waves; nobody is notified until a wave is released. Narrowing leaves open cycles to finish as they started.</p>
+  {% endif %}
+</section>
+
 <section class="card flush">
   <div class="head pad-head"><h2>Recent runs</h2></div>
   <div class="scroll"><table class="t">

@@ -5,8 +5,8 @@ from flask_login import login_required
 
 from ..models import (ACTIVE_STAGES, OPEN_STATUSES, Cycle, CycleFinding, Device, Finding,
                       FindingException, Wave, db, utcnow)
-from ..views import (AGE_CLASS, active_cycle_for, age_counts, filter_age, last_runs, latest_wave_results,
-                     open_findings, today_bounds, top_cves)
+from ..views import (AGE_CLASS, active_cycle_for, age_counts, filter_age, filter_class, last_runs,
+                     latest_wave_results, open_findings, today_bounds, top_cves)
 from ..workflow import AGE_FILTERS, bucket_label, outcome_for
 
 main_bp = Blueprint("main", __name__)
@@ -25,6 +25,7 @@ def dashboard():
                                                    Finding.status.in_(OPEN_STATUSES)).distinct().count())
     kpis = {
         "open": q.count(),
+        "kev": q.filter(Finding.is_kev.is_(True)).count(),
         "devices": q.with_entities(Finding.device_id).distinct().count(),
         "notified": db.session.query(Cycle.user_email).filter(Cycle.stage.in_(ACTIVE_STAGES),
                                                               Cycle.notified_at.isnot(None)).distinct().count(),
@@ -47,9 +48,10 @@ def findings():
     now = utcnow()
     view = request.args.get("view", "cve")
     age = request.args.get("age", "")
+    cls = request.args.get("cls", "")
     platform = request.args.get("platform", "")
     term = (request.args.get("q") or "").strip()
-    q = filter_age(open_findings(), age, now)
+    q = filter_class(filter_age(open_findings(), age, now), cls)
     if platform:
         q = q.filter(Device.platform == platform)
     if term:
@@ -65,18 +67,27 @@ def findings():
         devices = [{"device": d, "count": n, "oldest": (now - first).days if first else 0,
                     "cycle": active_cycle_for(d.owner_email)} for d, n, first in rows]
         return render_template("findings.html", view=view, devices=devices, age=age, ages=AGE_FILTERS,
-                               platform=platform, platforms=platforms, term=term)
+                               cls=cls, platform=platform, platforms=platforms, term=term)
 
     rows = (q.with_entities(Finding.cve_id, db.func.count(db.distinct(Finding.device_id)),
                             db.func.count(db.distinct(Device.owner_email)), db.func.min(Finding.first_detected),
                             db.func.max(Finding.product), db.func.max(Finding.remediation),
                             db.func.max(db.case((Finding.fix_available, 1), else_=0)),
-                            db.func.min(Finding.cisa_due_date))
-            .group_by(Finding.cve_id).order_by(db.func.count(db.distinct(Finding.device_id)).desc()).all())
+                            db.func.min(Finding.cisa_due_date),
+                            db.func.max(db.case((Finding.is_kev, 1), else_=0)),
+                            db.func.max(Finding.severity), db.func.max(Finding.exprt_rating))
+            .group_by(Finding.cve_id)
+            .order_by(db.func.max(db.case((Finding.is_kev, 1), else_=0)).desc(),
+                      db.func.count(db.distinct(Finding.device_id)).desc()).all())
+    from ..scope import source
     cves = [{"cve": r[0], "devices": r[1], "users": r[2], "oldest": (now - r[3]).days if r[3] else 0,
-             "product": r[4], "step": r[5], "fix": bool(r[6]), "due": r[7]} for r in rows]
+             "product": r[4], "step": r[5], "fix": bool(r[6]), "due": r[7],
+             "cls": "kev" if r[8] else ((r[10] if source() == "exprt" else r[9]) or "").lower()} for r in rows]
+    # KEV first, then Critical, then High; most widespread first within each.
+    rank = {"kev": 0, "critical": 1, "high": 2}
+    cves.sort(key=lambda c: (rank.get(c["cls"], 3), -c["devices"]))
     return render_template("findings.html", view=view, cves=cves, age=age, ages=AGE_FILTERS,
-                           platform=platform, platforms=platforms, term=term)
+                           cls=cls, platform=platform, platforms=platforms, term=term)
 
 
 @main_bp.route("/devices/<int:device_id>")

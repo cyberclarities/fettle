@@ -97,7 +97,11 @@ Support and resources > API clients and keys > Create API client. Two scopes, re
 `FALCON_CLIENT_ID`, `FALCON_CLIENT_SECRET`, and `FALCON_CLOUD_REGION` from the URL the console
 shows. The wrong region returns 401 with a perfectly good key.
 
-Scope starts at workstations on Windows, Mac and Linux (`SCOPE_PRODUCT_TYPES=Workstation`). Servers
+Fettle starts on CISA KEV findings only. Widening to High and Critical is a switch on
+Admin > Finding scope, made later, once the KEV backlog is cleaned up; `SEVERITY_SOURCE` (default
+`cvss`) decides what counts as High and Critical. Neither needs a new CrowdStrike scope.
+
+Device scope starts at workstations on Windows, Mac and Linux (`SCOPE_PRODUCT_TYPES=Workstation`). Servers
 rarely have one owner and would fill the Unmatched queue; add them later on purpose.
 
 ## 6. Oomnitza

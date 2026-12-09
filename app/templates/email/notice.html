@@ -3,14 +3,14 @@
 <div style="max-width:600px;margin:0 auto;padding:24px;font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#17202C">
 <p style="margin:0 0 14px">Hi {{ first_name }},</p>
 {% if kind == "first" %}
-<p style="margin:0 0 14px">Our security monitoring found updates missing on {% if groups|length == 1 %}your device, <strong>{{ groups[0].device.hostname }}</strong>{% else %}{{ groups|length }} of your devices{% endif %}. They fix weaknesses that attackers are using right now, so we're asking you to take care of them this week.</p>
+<p style="margin:0 0 14px">Our security monitoring found updates missing on {% if groups|length == 1 %}your device, <strong>{{ groups[0].device.hostname }}</strong>{% else %}{{ groups|length }} of your devices{% endif %}. {% if all_kev %}They fix weaknesses that attackers are using right now, so we're asking you to take care of them this week.{% elif has_kev %}Some of them fix weaknesses that attackers are using right now; those are marked and listed first. We're asking you to take care of all of them this week.{% else %}They fix serious security weaknesses, so we're asking you to take care of them this week.{% endif %}</p>
 {% else %}
 <p style="margin:0 0 14px">A week ago we asked you to install some updates. {% if fixed %}Thank you for the ones already done. {% endif %}The ones below are still missing, so we've copied {% if cycle.manager_name %}{{ cycle.manager_name }}{% else %}your manager{% endif %} to help make room for them this week.</p>
 {% endif %}
 {% for g in groups %}
 <p style="margin:18px 0 4px;font-weight:600">{% if groups|length > 1 %}{{ g.device.hostname }}: what to do{% else %}What to do{% endif %}</p>
 <ol style="margin:0 0 6px;padding-left:22px">
-{% for step, items in g.steps.items() %}<li style="margin-bottom:4px">{{ step }}.</li>
+{% for step, items in g.steps.items() %}<li style="margin-bottom:4px">{% if step in g.kev_steps and not all_kev %}<strong>Actively exploited:</strong> {% endif %}{{ step }}.</li>
 {% endfor %}{% if not g.says_restart %}<li style="margin-bottom:4px">Restart {{ "the device" if groups|length > 1 else "your device" }} when the updates ask you to.</li>{% endif %}
 </ol>
 {% endfor %}

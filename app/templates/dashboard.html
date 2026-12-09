@@ -4,7 +4,8 @@
 <div class="head">
   <div>
     <h1>Dashboard</h1>
-    <p>CISA KEV findings on managed devices, from CrowdStrike Spotlight, matched to owners in Oomnitza.</p>
+    {% set sc = scope_info() %}
+    <p>{{ "CISA KEV findings" if not sc.expanded else "CISA KEV, Critical and High findings" }} on managed devices, from CrowdStrike Spotlight, matched to owners in Oomnitza. <span class="pill {{ 'warn' if sc.expanded else 'info' }}">Scope: {{ sc.label }}{% if sc.expanded %} ({{ sc.source }}){% endif %}</span></p>
   </div>
   <div class="filters">
     <span class="muted small">Last ingest {{ runs.spotlight.started_at|dt if runs.spotlight else "never" }}{% if runs.spotlight and not runs.spotlight.ok %} · <span class="pill bad">failed</span>{% endif %}</span>
@@ -15,7 +16,11 @@
 </div>
 
 <div class="kpis">
+  {% if sc.expanded %}
+  <div class="kpi"><span class="l">Open findings in scope</span><span class="v">{{ kpis.open|num }}</span><span class="n">{{ kpis.kev|num }} KEV · on {{ kpis.devices|num }} devices</span></div>
+  {% else %}
   <div class="kpi"><span class="l">Open KEV findings</span><span class="v">{{ kpis.open|num }}</span><span class="n">On {{ kpis.devices|num }} devices</span></div>
+  {% endif %}
   <div class="kpi"><span class="l">People in a notice cycle</span><span class="v">{{ kpis.notified|num }}</span><span class="n">Notified, not yet closed</span></div>
   <div class="kpi info"><span class="l">Reviews due today</span><span class="v">{{ kpis.reviews_due|num }}</span><span class="n">Day 7 and day 14</span></div>
   <div class="kpi bad"><span class="l">In security queue</span><span class="v">{{ kpis.security|num }}</span><span class="n">Still open past day 14</span></div>
@@ -24,7 +29,7 @@
 
 <div class="row">
   <section class="card grow3">
-    <h2>Open KEV findings by age</h2>
+    <h2>Open {{ "KEV " if not sc.expanded }}findings by age</h2>
     <p>Days since Spotlight first detected the finding on the device</p>
     <div class="bars">
       {% for b in buckets %}
@@ -35,7 +40,7 @@
       </a>
       {% endfor %}
     </div>
-    <p class="small muted mt">Rollout goes oldest first. A person's oldest finding sets their wave, and their notice lists every KEV finding they have.</p>
+    <p class="small muted mt">Rollout goes oldest first. A person's oldest finding sets their wave, and their notice lists every finding in scope they have, KEV first.</p>
   </section>
   <section class="card grow2">
     <div class="head"><h2>Waves</h2><a href="{{ url_for('waves.index') }}" class="small">Notices &amp; waves</a></div>
@@ -63,14 +68,14 @@
     {% endif %}
   </section>
   <section class="card grow3 flush">
-    <div class="head pad-head"><h2>Most widespread KEV CVEs</h2><a class="small" href="{{ url_for('main.findings') }}">All findings</a></div>
+    <div class="head pad-head"><h2>Most widespread {{ "KEV " if not sc.expanded }}CVEs</h2><a class="small" href="{{ url_for('main.findings') }}">All findings</a></div>
     <div class="scroll"><table class="t">
       <thead><tr><th>CVE</th><th>Product</th><th>Devices</th><th>Oldest open</th><th>Fix available</th></tr></thead>
       <tbody>
       {% for c in cves %}
-        <tr><td class="mono"><a href="{{ url_for('main.findings', q=c.cve) }}">{{ c.cve }}</a></td><td>{{ c.product or "—" }}</td><td class="mono">{{ c.devices }}</td><td>{{ c.oldest|age_pill }}</td><td>{{ "Yes" if c.fix else "No" }}</td></tr>
+        <tr><td class="mono nowrap"><a href="{{ url_for('main.findings', q=c.cve) }}">{{ c.cve }}</a>{% if sc.expanded and c.kev %} {{ "kev"|cls_pill }}{% endif %}</td><td>{{ c.product or "—" }}</td><td class="mono">{{ c.devices }}</td><td>{{ c.oldest|age_pill }}</td><td>{{ "Yes" if c.fix else "No" }}</td></tr>
       {% else %}
-        <tr><td colspan="5" class="empty">No open KEV findings. Run an ingest, or enjoy it.</td></tr>
+        <tr><td colspan="5" class="empty">No open findings in scope. Run an ingest, or enjoy it.</td></tr>
       {% endfor %}
       </tbody>
     </table></div>

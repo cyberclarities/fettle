@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Known exploited vulnerabilities · week ending {{ now|d }}</title>
+<title>{{ "Known exploited vulnerabilities" if not stats.expanded else "Exploited, Critical and High vulnerabilities" }} · week ending {{ now|d }}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='fettle.css') }}">
 <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
@@ -10,19 +10,19 @@
 <div class="noprint filters pad-head"><a class="btn" href="{{ url_for('reports.index') }}">Back</a><button class="btn primary" type="button" data-print>Print or save as PDF</button></div>
 <article class="sheet">
   <div class="top">
-    <div><div class="eyebrow">IT Security · Weekly</div><h1>Known exploited vulnerabilities</h1></div>
+    <div><div class="eyebrow">IT Security · Weekly</div><h1>{{ "Known exploited vulnerabilities" if not stats.expanded else "Exploited, Critical and High vulnerabilities" }}</h1></div>
     <span class="muted">Week ending {{ now|d }}</span>
   </div>
-  <p>There are <b>{{ stats.open|num }}</b> open findings on {{ stats.devices|num }} devices for vulnerabilities CISA lists as actively exploited.
+  <p>{% if stats.expanded %}There are <b>{{ stats.open|num }}</b> open Critical and High findings on {{ stats.devices|num }} devices, <b>{{ stats.kev|num }}</b> of them for vulnerabilities CISA lists as actively exploited.{% else %}There are <b>{{ stats.open|num }}</b> open findings on {{ stats.devices|num }} devices for vulnerabilities CISA lists as actively exploited.{% endif %}
   {% if trend|length > 1 %}That is {{ "down" if trend[-1].n <= trend[0].n else "up" }} from {{ trend[0].n|num }} on {{ trend[0].label }}.{% endif %}
   {% if results %}Wave {{ results.wave.number }}: {{ results.closed }} of {{ results.people }} people closed out; {{ results.security_queue }} are with the security team for a direct conversation.{% endif %}</p>
   <div class="stats3">
-    <div><div class="small muted">Open KEV findings</div><div class="v">{{ stats.open|num }}</div><div class="small muted">{{ stats.devices|num }} devices</div></div>
+    <div><div class="small muted">{{ "Open findings in scope" if stats.expanded else "Open KEV findings" }}</div><div class="v">{{ stats.open|num }}</div><div class="small muted">{{ stats.devices|num }} devices</div></div>
     <div><div class="small muted">Older than 120 days</div><div class="v">{{ stats.oldest_bucket|num }}</div><div class="small muted">The first priority</div></div>
     <div><div class="small muted">Notices this week</div><div class="v">{{ stats.notices_week|num }}</div><div class="small muted">{{ stats.security }} in security queue</div></div>
   </div>
   {% if trend %}
-  <h2>Open KEV findings, recent weeks</h2>
+  <h2>Open findings in scope, recent weeks</h2>
   <div class="trend">{% for t in trend %}<div><span class="mono small">{{ t.n|num }}</span><span class="col h{{ (t.h // 10) * 10 }}"></span></div>{% endfor %}</div>
   <div class="filters">{% for t in trend %}<span class="grow1 small muted">{{ t.label }}</span>{% endfor %}</div>
   {% endif %}
@@ -42,7 +42,7 @@
     {% if stats.unverified %}<li>{{ stats.unverified }} cycle{{ "" if stats.unverified == 1 else "s" }} can't be verified because devices are offline or no longer reporting.</li>{% endif %}
     <li>[Add any decision needed from leadership this week.]</li>
   </ul>
-  <p class="small muted">Sources: CrowdStrike Falcon Spotlight (KEV status as flagged by Spotlight from the CISA catalog), Oomnitza asset records, Fettle notice log. Generated {{ now|dt }}.</p>
+  <p class="small muted">Sources: CrowdStrike Falcon Spotlight (KEV status as flagged by CrowdStrike from the CISA catalog{% if stats.expanded %}; Critical and High by {{ stats.source }}{% endif %}), Oomnitza asset records, Fettle notice log. Generated {{ now|dt }}.</p>
 </article>
 </body>
 </html>

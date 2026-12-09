@@ -103,6 +103,9 @@ class Config:
         c["FALCON_HTTP_TIMEOUT"] = _int("FALCON_HTTP_TIMEOUT", 60)
         c["SPOTLIGHT_PAGE_SIZE"] = _int("SPOTLIGHT_PAGE_SIZE", 1000)
         c["SPOTLIGHT_MAX_PAGES"] = _int("SPOTLIGHT_MAX_PAGES", 500)
+        # What decides High and Critical once an admin widens the scope beyond
+        # KEV: "cvss" (Spotlight's cve.severity, as Skerry uses) or "exprt".
+        c["SEVERITY_SOURCE"] = os.environ.get("SEVERITY_SOURCE", "cvss").strip().lower()
         # Platforms in scope. Blank means every platform Falcon reports.
         c["SCOPE_PLATFORMS"] = _list("SCOPE_PLATFORMS", "Windows,Mac,Linux")
         # Workstations only by default. "Server" and "Domain Controller" are the

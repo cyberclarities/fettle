@@ -59,6 +59,12 @@ def register_filters(app):
         key = bucket_of(days)
         return Markup(f'<span class="pill {AGE_CLASS[key]}">{int(days)} d</span>')
 
+    @app.template_filter("cls_pill")
+    def cls_pill(cls):
+        label, css = {"kev": ("KEV", "bad"), "critical": ("Critical", "warn"),
+                      "high": ("High", "muted")}.get(cls, (str(cls or "—").title(), "muted"))
+        return Markup(f'<span class="pill {css}">{escape(label)}</span>')
+
     @app.template_filter("bucket_label")
     def _bucket_label(key):
         return bucket_label(key)
@@ -103,10 +109,28 @@ def nav_counts():
 
 
 def open_findings():
-    """Open KEV findings on in-scope devices, suppressed ones left out."""
+    """Open findings in the current scope on in-scope devices, suppressed ones
+    left out. KEV only until an admin widens the scope."""
+    from .scope import in_scope_clause
     return (Finding.query.join(Device)
             .filter(Finding.status.in_(OPEN_STATUSES), Finding.suppressed.is_(False),
-                    Finding.is_kev.is_(True), Device.in_scope.is_(True)))
+                    in_scope_clause(), Device.in_scope.is_(True)))
+
+
+def scope_info():
+    from .scope import SCOPES, expanded, get_scope, source_label
+    return {"key": get_scope(), "label": SCOPES[get_scope()], "expanded": expanded(),
+            "source": source_label()}
+
+
+def filter_class(query, cls):
+    """kev, critical or high, as the Findings page filters them."""
+    from .scope import rating_column
+    if cls == "kev":
+        return query.filter(Finding.is_kev.is_(True))
+    if cls in ("critical", "high"):
+        return query.filter(Finding.is_kev.is_(False), db.func.upper(rating_column()) == cls.upper())
+    return query
 
 
 def age_cutoffs(key, now):
@@ -163,13 +187,15 @@ def top_cves(limit=5):
     rows = (open_findings()
             .with_entities(Finding.cve_id, db.func.count(db.distinct(Finding.device_id)),
                            db.func.min(Finding.first_detected), db.func.max(Finding.product),
-                           db.func.max(db.case((Finding.fix_available, 1), else_=0)))
+                           db.func.max(db.case((Finding.fix_available, 1), else_=0)),
+                           db.func.max(db.case((Finding.is_kev, 1), else_=0)))
             .group_by(Finding.cve_id)
-            .order_by(db.func.count(db.distinct(Finding.device_id)).desc())
+            .order_by(db.func.max(db.case((Finding.is_kev, 1), else_=0)).desc(),
+                      db.func.count(db.distinct(Finding.device_id)).desc())
             .limit(limit).all())
     now = utcnow()
     return [{"cve": r[0], "devices": r[1], "oldest": (now - r[2]).days if r[2] else None,
-             "product": r[3], "fix": bool(r[4])} for r in rows]
+             "product": r[3], "fix": bool(r[4]), "kev": bool(r[5])} for r in rows]
 
 
 def last_runs():

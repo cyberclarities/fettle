@@ -7,19 +7,30 @@
     <p>Group by CVE to see how widespread a problem is, or by device to see who needs to act.</p>
   </div>
   <div class="seg" role="group" aria-label="Group findings by">
-    <a href="{{ url_for('main.findings', view='cve', age=age, platform=platform, q=term) }}" class="{{ 'on' if view == 'cve' }}">By CVE</a>
-    <a href="{{ url_for('main.findings', view='device', age=age, platform=platform, q=term) }}" class="{{ 'on' if view == 'device' }}">By device</a>
+    <a href="{{ url_for('main.findings', view='cve', cls=cls or None, age=age or None, platform=platform or None, q=term or None) }}" class="{{ 'on' if view == 'cve' }}">By CVE</a>
+    <a href="{{ url_for('main.findings', view='device', cls=cls or None, age=age or None, platform=platform or None, q=term or None) }}" class="{{ 'on' if view == 'device' }}">By device</a>
   </div>
 </div>
 
 <form class="card filters" method="get" action="{{ url_for('main.findings') }}">
   <input type="hidden" name="view" value="{{ view }}">
+  {% set sc = scope_info() %}
+  {% if sc.expanded %}
+  <div class="chips" role="group" aria-label="Class">
+    <span class="small muted"><b>Class</b></span>
+    {% for key, label in [('', 'All'), ('kev', 'KEV'), ('critical', 'Critical'), ('high', 'High')] %}
+    <a class="chip {{ 'on' if cls == key }}" href="{{ url_for('main.findings', view=view, cls=key or None, age=age or None, platform=platform or None, q=term or None) }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  {% if cls %}<input type="hidden" name="cls" value="{{ cls }}">{% endif %}
+  {% else %}
   <span class="pill info">CISA KEV only</span>
+  {% endif %}
   <div class="chips" role="group" aria-label="Age since first detected">
     <span class="small muted"><b>Age</b></span>
-    <a class="chip {{ 'on' if not age }}" href="{{ url_for('main.findings', view=view, platform=platform, q=term) }}">All</a>
+    <a class="chip {{ 'on' if not age }}" href="{{ url_for('main.findings', view=view, cls=cls or None, platform=platform or None, q=term or None) }}">All</a>
     {% for a in ages %}
-    <a class="chip {{ 'on' if age == a }}" href="{{ url_for('main.findings', view=view, age=a, platform=platform, q=term) }}">{{ a|bucket_label }}</a>
+    <a class="chip {{ 'on' if age == a }}" href="{{ url_for('main.findings', view=view, cls=cls or None, age=a, platform=platform or None, q=term or None) }}">{{ a|bucket_label }}</a>
     {% endfor %}
   </div>
   {% if age %}<input type="hidden" name="age" value="{{ age }}">{% endif %}
@@ -32,7 +43,7 @@
 
 {% if view == 'device' %}
 <section class="card flush"><div class="scroll"><table class="t">
-  <thead><tr><th>Device</th><th>Owner (Oomnitza)</th><th>Manager (Entra)</th><th>Matched by</th><th>KEV findings</th><th>Oldest</th><th>Notice status</th></tr></thead>
+  <thead><tr><th>Device</th><th>Owner (Oomnitza)</th><th>Manager (Entra)</th><th>Matched by</th><th>{{ "Findings" if sc.expanded else "KEV findings" }}</th><th>Oldest</th><th>Notice status</th></tr></thead>
   <tbody>
   {% for r in devices %}{% set d = r.device %}
     <tr>
@@ -51,11 +62,12 @@
 </table></div></section>
 {% else %}
 <section class="card flush"><div class="scroll"><table class="t">
-  <thead><tr><th>CVE</th><th>Product and the step people are given</th><th>Devices</th><th>People</th><th>Oldest open</th><th>CISA due</th><th>Fix available</th></tr></thead>
+  <thead><tr><th>CVE</th>{% if sc.expanded %}<th>Class</th>{% endif %}<th>Product and the step people are given</th><th>Devices</th><th>People</th><th>Oldest open</th><th>CISA due</th><th>Fix available</th></tr></thead>
   <tbody>
   {% for c in cves %}
     <tr>
       <td class="mono nowrap"><a href="{{ url_for('main.findings', view='device', q=c.cve) }}">{{ c.cve }}</a></td>
+      {% if sc.expanded %}<td>{{ c.cls|cls_pill }}</td>{% endif %}
       <td><b>{{ c.product or "—" }}</b><div class="sub">{{ c.step or "No remediation from Spotlight yet" }}</div></td>
       <td class="mono">{{ c.devices }}</td>
       <td class="mono">{{ c.users }}</td>
@@ -64,7 +76,7 @@
       <td>{{ "Yes" if c.fix else "No" }}</td>
     </tr>
   {% else %}
-    <tr><td colspan="7" class="empty">No open KEV findings match these filters.</td></tr>
+    <tr><td colspan="8" class="empty">No open findings match these filters.</td></tr>
   {% endfor %}
   </tbody>
 </table></div></section>

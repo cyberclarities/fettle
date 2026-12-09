@@ -9,7 +9,7 @@ discovery), Cairn (incident management) and Stile (the shared Nginx gateway) und
 ## How it works
 
 ```
-CrowdStrike Spotlight ─┐   daily, KEV findings only (open, reopened, expired, recently closed)
+CrowdStrike Spotlight ─┐   daily, findings in scope (open, reopened, expired, recently closed)
 Falcon Hosts API ──────┤   serial numbers
 Oomnitza ──────────────┤   who owns each device: Falcon AID first, then serial    (read-only)
 Entra ID ──────────────┘   each owner's manager
@@ -30,6 +30,29 @@ as fixed.
 
 One person gets one notice per cycle covering every KEV finding on every device they own, with one
 step per fix: five Chrome CVEs are one "update Chrome" line.
+
+## Scope: KEV first, then High and Critical
+
+Fettle starts on **CISA KEV only**. KEV is never Fettle's judgement: it is CrowdStrike's
+`cve.cisa_info.is_cisa_kev` flag on each Spotlight record, set from CISA's catalog, the same flag
+Skerry reads.
+
+Once the KEV backlog is cleaned up, an admin widens the scope on **Admin > Finding scope** to KEV
+plus High and Critical. The panel shows open KEV findings and how many are older than 30 and 120
+days, so the switch is made on numbers. High and Critical are decided by `SEVERITY_SOURCE`: `cvss`
+(Spotlight's severity, the same rating Skerry uses, so the two apps count alike) or `exprt`.
+
+With the scope widened:
+
+- The ingest pulls KEV plus High and Critical. Medium and Low are never pulled.
+- The same day 7 / day 14 clock applies to everything.
+- Each person still gets one email. Steps that fix a KEV finding come first, marked "Actively
+  exploited". A notice with no KEV in it never says attackers are using the weakness.
+- Findings, the device page and the CSV export carry a KEV / Critical / High class.
+
+Narrowing back to KEV leaves High and Critical findings already pulled exactly as they were. They
+drop out of the pages and new waves, and are never marked "not seen". Open cycles finish as they
+started. Every change of scope is in the audit log.
 
 Version 1 notifies and encourages. It never contains a host. Containment is a version 2 decision,
 to be evaluated about 90 days after go-live (ROADMAP.md).

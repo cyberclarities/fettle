@@ -6,7 +6,8 @@ from flask import Blueprint, Response, render_template
 from flask_login import login_required
 
 from ..models import AuditLog, Cycle, Finding, Notice, SyncRun, utcnow
-from ..views import age_counts, latest_wave_results, open_findings, top_cves
+from ..scope import finding_class
+from ..views import age_counts, latest_wave_results, open_findings, scope_info, top_cves
 from ..workflow import bucket_label
 
 reports_bp = Blueprint("reports", __name__, url_prefix="/reports")
@@ -54,6 +55,9 @@ def leadership():
         "notices_week": Notice.query.filter(Notice.kind.in_(("first", "second")), Notice.created_at >= week_ago).count(),
         "security": Cycle.query.filter_by(stage="security_queue").count(),
         "unverified": Cycle.query.filter_by(stage="unverified").count(),
+        "kev": open_findings().filter(Finding.is_kev.is_(True)).count(),
+        "expanded": scope_info()["expanded"],
+        "source": scope_info()["source"],
     }
     return render_template("leadership.html", now=now, stats=stats, trend=trend,
                            buckets=[(bucket_label(k), n) for k, n in counts.items()],
@@ -67,12 +71,12 @@ def findings_csv():
     rows = []
     for f in open_findings().order_by(Finding.first_detected):
         d = f.device
-        rows.append([f.cve_id, f.product, f.remediation, d.hostname, d.platform, d.owner_name, d.owner_email,
+        rows.append([f.cve_id, finding_class(f), f.severity or "", f.exprt_rating or "", f.product, f.remediation, d.hostname, d.platform, d.owner_name, d.owner_email,
                      d.manager_name, d.manager_email, d.match_method or "unmatched", f.status,
                      f.first_detected.date() if f.first_detected else "", f.age_days(now),
                      f.cisa_due_date or ""])
-    return _csv("fettle-open-kev-findings.csv",
-                ["cve", "product", "step", "device", "platform", "owner", "owner_email", "manager",
+    return _csv("fettle-open-findings.csv",
+                ["cve", "class", "cvss_severity", "exprt_rating", "product", "step", "device", "platform", "owner", "owner_email", "manager",
                  "manager_email", "matched_by", "status", "first_detected", "age_days", "cisa_due_date"], rows)
 
 

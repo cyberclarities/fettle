@@ -90,8 +90,10 @@ def create_app(overrides=None):
     # version of a security tool is not for anyone who can reach the server.
     @app.context_processor
     def inject_globals():
-        from .views import nav_counts
-        return {"fettle_version": app.config["FETTLE_VERSION"], "nav_counts": nav_counts}
+        from .scope import finding_class
+        from .views import nav_counts, scope_info
+        return {"fettle_version": app.config["FETTLE_VERSION"], "nav_counts": nav_counts,
+                "scope_info": scope_info, "finding_class": finding_class}
 
     from .views import register_filters
     register_filters(app)

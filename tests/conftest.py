@@ -61,10 +61,11 @@ def make_device(owner="jordan.ellis@example.org", name="Jordan Ellis", manager="
 
 
 def make_finding(dev, cve="CVE-2023-4863", age_days=130, step="Update Google Chrome to the latest version",
-                 status="open", fix=True):
+                 status="open", fix=True, kev=True, severity="HIGH", exprt=None):
     _n[0] += 1
     f = Finding(spotlight_id=f"sid{_n[0]}", device=dev, cve_id=cve, product="Google Chrome",
-                remediation=step if fix else None, fix_available=fix, status=status, is_kev=True,
+                remediation=step if fix else None, fix_available=fix, status=status, is_kev=kev,
+                severity=severity, exprt_rating=exprt,
                 first_detected=utcnow() - timedelta(days=age_days))
     db.session.add(f)
     db.session.flush()

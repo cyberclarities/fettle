@@ -1,13 +1,13 @@
 Hi {{ first_name }},
 
 {% if kind == "first" -%}
-Our security monitoring found updates missing on {% if groups|length == 1 %}your device, {{ groups[0].device.hostname }}{% else %}{{ groups|length }} of your devices{% endif %}. They fix weaknesses that attackers are using right now, so we're asking you to take care of them this week.
+Our security monitoring found updates missing on {% if groups|length == 1 %}your device, {{ groups[0].device.hostname }}{% else %}{{ groups|length }} of your devices{% endif %}. {% if all_kev %}They fix weaknesses that attackers are using right now, so we're asking you to take care of them this week.{% elif has_kev %}Some of them fix weaknesses that attackers are using right now; those are marked and listed first. We're asking you to take care of all of them this week.{% else %}They fix serious security weaknesses, so we're asking you to take care of them this week.{% endif %}
 {%- else -%}
 A week ago we asked you to install some updates. {% if fixed %}Thank you for the ones already done. {% endif %}The ones below are still missing, so we've copied {{ cycle.manager_name or "your manager" }} to help make room for them this week.
 {%- endif %}
 {% for g in groups %}
 {% if groups|length > 1 %}{{ g.device.hostname }}: what to do{% else %}What to do{% endif %}
-{% for step, items in g.steps.items() %}  {{ loop.index }}. {{ step }}.
+{% for step, items in g.steps.items() %}  {{ loop.index }}. {% if step in g.kev_steps and not all_kev %}ACTIVELY EXPLOITED: {% endif %}{{ step }}.
 {% endfor %}{% if not g.says_restart %}  {{ g.steps|length + 1 }}. Restart when the updates ask you to.
 {% endif %}
 {% endfor %}

@@ -47,13 +47,14 @@
 </div>
 
 <section class="card flush">
-  <div class="head pad-head"><h2>KEV findings on this device</h2></div>
+  <div class="head pad-head"><h2>{{ "Findings in scope" if scope_info().expanded else "KEV findings" }} on this device</h2></div>
   <div class="scroll"><table class="t">
-    <thead><tr><th>CVE</th><th>Product</th><th>Step in the notice</th><th>First detected</th><th>Age</th><th>CISA due</th><th>Status now</th>{% if current_user.can('exception') %}<th></th>{% endif %}</tr></thead>
+    <thead><tr><th>CVE</th><th>Class</th><th>Product</th><th>Step in the notice</th><th>First detected</th><th>Age</th><th>CISA due</th><th>Status now</th>{% if current_user.can('exception') %}<th></th>{% endif %}</tr></thead>
     <tbody>
     {% for f in findings %}
       <tr>
         <td class="mono nowrap">{{ f.cve_id }}</td>
+        <td>{{ finding_class(f)|cls_pill }}</td>
         <td>{{ f.product or "—" }}</td>
         <td>{{ f.remediation or "—" }}</td>
         <td class="nowrap">{{ f.first_detected|d }}</td>
@@ -63,7 +64,7 @@
         {% if current_user.can('exception') %}<td><a class="btn sm" href="#exc">Exception</a></td>{% endif %}
       </tr>
     {% else %}
-      <tr><td colspan="8" class="empty">No open KEV findings on this device.</td></tr>
+      <tr><td colspan="9" class="empty">No open findings in scope on this device.</td></tr>
     {% endfor %}
     </tbody>
   </table></div>

@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Product** | Fettle, self-hosted KEV notice and follow-up service |
-| **Version** | 0.1.2 (`VERSION`). Components unchanged from 0.1.1; 0.1.2 moves Fettle to port 5443 |
+| **Version** | 0.1.3 (`VERSION`). Components unchanged from 0.1.1; 0.1.2 moved Fettle to port 5443; 0.1.3 adds the High and Critical scope switch |
 | **Publisher** | Not stated yet. Cairn and Skerry name Cyberclarities; owner to confirm for Fettle |
 | **Product license** | **None declared.** There is no `LICENSE` file. Cairn and Skerry use PolyForm Noncommercial 1.0.0; owner to decide |
-| **Source state** | First release, not yet under version control: the 74 files in `~/source/fettle` on 2026-12-08 |
+| **Source state** | Not yet under version control: the files in `~/source/fettle` on 2026-12-09 (0.1.3) |
 | **SBOM date** | 2026-12-08 |
 | **Prepared by** | Claude (AI assistant) for Ted Mecimore. Owner review pending |
 | **Formats** | This document, plus a machine-readable SPDX 3.0.1 manifest in `_manifest/spdx_3.0/` |
@@ -193,7 +193,7 @@ Two carry obligations beyond attribution, and neither is triggered today. psycop
 6. **Tests ran on Python 3.13, not the production image.** The first `docker compose build` on the host is the first run on Python 3.12 Alpine.
 7. **SPDX manifest not made with Cairn's tool.** For a manifest made the same way as Cairn's, on the host:
    ```
-   sbom-tool generate -b ~/source/fettle -bc ~/source/fettle -pn Fettle -pv 0.1.2 -ps Cyberclarities -nsb https://cyberclarities.example/fettle -mi SPDX:3.0
+   sbom-tool generate -b ~/source/fettle -bc ~/source/fettle -pn Fettle -pv 0.1.3 -ps Cyberclarities -nsb https://cyberclarities.example/fettle -mi SPDX:3.0
    ```
    (Set `-ps` and `-nsb` to the real publisher and namespace.) That replaces `_manifest/spdx_3.0/`.
 

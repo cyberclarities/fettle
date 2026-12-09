@@ -31,6 +31,10 @@ the logo in the sidebar, to signed-in users only.
 - **One digest per person per cycle.** Never one email per CVE.
 - **Every wave is a dry run first.** Real notices go out only from the Release button.
 - **Notices never ask anyone to sign in or click a link.** Plain steps, Reply-To the Service Desk.
+- **KEV is CrowdStrike's flag, never inferred.** `cve.cisa_info.is_cisa_kev` on the Spotlight record.
+  Only a notice with a KEV finding in it may say attackers are using the weakness.
+- **The scope is an admin's switch** (Admin > Finding scope), not a setting in `.env`. Narrowing it
+  must never mark out-of-scope findings "not seen".
 - The CrowdStrike key needs read scopes only (Spotlight vulnerabilities, Hosts). If a change
   seems to need a write scope, stop and ask.
 

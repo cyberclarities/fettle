@@ -1,7 +1,10 @@
-from flask import Blueprint, abort, current_app, flash, redirect, render_template, url_for
+from datetime import timedelta
+
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
-from ..models import AuditLog, Notice, SyncRun, User, audit, db
+from ..models import OPEN_STATUSES, AppSetting, AuditLog, Device, Finding, Notice, SyncRun, User, audit, db, utcnow
+from ..scope import SCOPES, get_scope, set_scope, source_label
 from ..services import graph
 from ..services.oomnitza import OomnitzaClient, OomnitzaError
 from ..services.spotlight import FalconClient, SpotlightError
@@ -20,7 +23,7 @@ def _status():
         ("Mail sending", bool(cfg.get("MAIL_ENABLED")),
          "On: notices go out" if cfg.get("MAIL_ENABLED") else "Off: notices are built and logged, not sent"),
         ("Dry-run recipients", bool(cfg.get("DRY_RUN_TO")), ", ".join(cfg.get("DRY_RUN_TO") or []) or "DRY_RUN_TO not set"),
-        ("Scope", True, f"Platforms: {', '.join(cfg.get('SCOPE_PLATFORMS') or ['all'])}; "
+        ("Device scope", True, f"Platforms: {', '.join(cfg.get('SCOPE_PLATFORMS') or ['all'])}; "
                         f"types: {', '.join(cfg.get('SCOPE_PRODUCT_TYPES') or ['all'])}"),
     ]
 
@@ -34,7 +37,42 @@ def index():
     failed = Notice.query.filter_by(status="failed").order_by(Notice.created_at.desc()).limit(20).all()
     users = User.query.order_by(User.email).all()
     return render_template("admin.html", status=_status(), runs=runs, events=events, failed=failed,
-                           users=users, next_runs=next_runs())
+                           users=users, next_runs=next_runs(), scope=_scope_panel())
+
+
+def _scope_panel():
+    """The numbers an admin looks at before widening the scope past KEV."""
+    now = utcnow()
+    kev = (Finding.query.join(Device).filter(Finding.is_kev.is_(True), Finding.status.in_(OPEN_STATUSES),
+                                             Finding.suppressed.is_(False), Device.in_scope.is_(True)))
+    row = db.session.get(AppSetting, "scope")
+    return {"key": get_scope(), "label": SCOPES[get_scope()], "options": SCOPES, "source": source_label(),
+            "kev_open": kev.count(),
+            "kev_over_30": kev.filter(Finding.first_detected < now - timedelta(days=30)).count(),
+            "kev_over_120": kev.filter(Finding.first_detected < now - timedelta(days=120)).count(),
+            "changed_by": row.updated_by if row else None, "changed_at": row.updated_at if row else None}
+
+
+@admin_bp.route("/scope", methods=["POST"])
+@requires("settings")
+def scope():
+    value = request.form.get("scope", "")
+    if value not in SCOPES:
+        abort(400)
+    if value == get_scope():
+        flash(f"Scope is already {SCOPES[value]}.", "ok")
+        return redirect(url_for("admin.index"))
+    if request.form.get("confirm") != "yes":
+        flash("Tick the box to confirm the scope change.", "error")
+        return redirect(url_for("admin.index"))
+    set_scope(value, current_user.email)
+    if value == "kev_high_critical":
+        flash("Scope widened to KEV plus High and Critical. The next ingest pulls them; nobody is "
+              "notified until a wave is prepared and released.", "ok")
+    else:
+        flash("Scope narrowed to CISA KEV only. High and Critical findings already pulled are left as "
+              "they are and drop out of the pages and new waves. Open cycles finish as they started.", "ok")
+    return redirect(url_for("admin.index"))
 
 
 @admin_bp.route("/test/<name>", methods=["POST"])

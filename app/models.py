@@ -11,6 +11,7 @@ The shape, start to finish:
 
     FindingException                   "can't patch yet, approved by X, until Y"
     SyncRun, AuditLog                  what ran, who did what
+    AppSetting                         the finding scope an admin switches
 """
 
 from datetime import datetime, timezone
@@ -108,8 +109,12 @@ class Finding(db.Model):
     # The step the user is asked to take, from Spotlight's remediation facet.
     remediation = db.Column(db.Text)
     fix_available = db.Column(db.Boolean, nullable=False, default=True)
+    # CVSS severity from Spotlight (CRITICAL, HIGH, ...) and CrowdStrike's ExPRT
+    # rating. SEVERITY_SOURCE picks which one decides High and Critical.
     severity = db.Column(db.String(16))
-    is_kev = db.Column(db.Boolean, nullable=False, default=True)
+    exprt_rating = db.Column(db.String(16))
+    # CrowdStrike's cve.cisa_info.is_cisa_kev flag, set from CISA's catalog.
+    is_kev = db.Column(db.Boolean, nullable=False, default=False)
     cisa_due_date = db.Column(db.Date)
     # Spotlight: open, reopen, closed, expired. Fettle adds "not_seen" for a
     # finding that stopped coming back without Spotlight saying it closed.
@@ -256,6 +261,16 @@ class Notice(db.Model):
 
 
 # ── Operations ───────────────────────────────────────────────────────────────
+class AppSetting(db.Model):
+    """Settings an admin changes in the portal (today: the finding scope)."""
+    __tablename__ = "app_settings"
+    key = db.Column(db.String(64), primary_key=True)
+    value = db.Column(db.String(255), nullable=False)
+    updated_by = db.Column(db.String(255))
+    updated_at = db.Column(db.DateTime, default=utcnow)
+
+
+
 class SyncRun(db.Model):
     __tablename__ = "sync_runs"
     id = db.Column(db.Integer, primary_key=True)

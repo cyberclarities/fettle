@@ -17,7 +17,8 @@ from flask import current_app
 from .models import Device, Finding, SyncRun, db, utcnow
 from .services import graph
 from .services.oomnitza import OomnitzaClient, OomnitzaError, norm_aid, norm_serial
-from .services.spotlight import OPEN_FILTER, FalconClient, SpotlightError, closed_filter, parse_ts
+from .scope import fql_scope, in_scope as finding_in_scope, record_in_scope
+from .services.spotlight import FalconClient, SpotlightError, closed_filter, open_filter, parse_ts
 
 log = logging.getLogger(__name__)
 
@@ -84,9 +85,11 @@ def apply_record(rec, dev, now, existing=None):
     f.product = _join(a.get("product_name_version") for a in apps) or f.product
     f.remediation = _join((e.get("action") or e.get("title")) for e in rem) or f.remediation
     f.fix_available = bool(rem) or bool(f.remediation)
-    f.severity = cve.get("severity") or f.severity
+    f.severity = (cve.get("severity") or f.severity or "").upper() or None
+    f.exprt_rating = (cve.get("exprt_rating") or f.exprt_rating or "").upper() or None
+    # KEV is CrowdStrike's flag, set from CISA's catalog. Never inferred here.
     cisa = cve.get("cisa_info") or {}
-    f.is_kev = bool(cisa.get("is_cisa_kev", True))
+    f.is_kev = bool(cisa.get("is_cisa_kev"))
     due = parse_ts(cisa.get("due_date"))
     f.cisa_due_date = due.date() if due else f.cisa_due_date
     f.status = (rec.get("status") or "open").lower()
@@ -108,7 +111,12 @@ def ingest_spotlight(client, cfg, triggered_by="scheduler", now=None):
     try:
         last_ok = (SyncRun.query.filter_by(job="spotlight", ok=True)
                    .order_by(SyncRun.started_at.desc()).first())
-        for rec in client.iter_vulnerabilities(OPEN_FILTER, cfg["SPOTLIGHT_PAGE_SIZE"], cfg["SPOTLIGHT_MAX_PAGES"]):
+        scope_fql = fql_scope()
+        for rec in client.iter_vulnerabilities(open_filter(scope_fql), cfg["SPOTLIGHT_PAGE_SIZE"], cfg["SPOTLIGHT_MAX_PAGES"]):
+            # The filter already asks Spotlight for the scope; this guards
+            # against a filter Spotlight reads more widely than intended.
+            if not record_in_scope(rec):
+                continue
             dev = _upsert_device(rec, devices)
             if dev is None or not rec.get("id"):
                 continue
@@ -121,7 +129,7 @@ def ingest_spotlight(client, cfg, triggered_by="scheduler", now=None):
         # Closed since the last good run, with a day of overlap for clock skew.
         since = (last_ok.started_at if last_ok else now - timedelta(days=30)) - timedelta(days=1)
         closed = 0
-        for rec in client.iter_vulnerabilities(closed_filter(since), cfg["SPOTLIGHT_PAGE_SIZE"], cfg["SPOTLIGHT_MAX_PAGES"]):
+        for rec in client.iter_vulnerabilities(closed_filter(since, scope_fql), cfg["SPOTLIGHT_PAGE_SIZE"], cfg["SPOTLIGHT_MAX_PAGES"]):
             existing = Finding.query.filter_by(spotlight_id=rec.get("id")).first()
             if existing is None:
                 continue  # never open while Fettle was watching; nothing to close
@@ -130,12 +138,15 @@ def ingest_spotlight(client, cfg, triggered_by="scheduler", now=None):
             seen_ids.add(rec["id"])
             closed += 1
 
-        # Complete pull: anything still marked live that did not come back is
-        # "not seen". Not closed, not fixed: the review treats it as can't verify.
+        # Complete pull: anything in scope still marked live that did not come
+        # back is "not seen". Not closed, not fixed: the review treats it as
+        # can't verify. Findings outside the current scope were not asked
+        # for, so they are left exactly as they were: narrowing the scope back
+        # to KEV must not turn every High into "not seen".
         stale = Finding.query.filter(Finding.status.in_(("open", "reopen", "expired")))
         not_seen = 0
         for f in stale:
-            if f.spotlight_id not in seen_ids:
+            if f.spotlight_id not in seen_ids and finding_in_scope(f):
                 f.status = "not_seen"
                 not_seen += 1
 
@@ -156,7 +167,7 @@ def ingest_spotlight(client, cfg, triggered_by="scheduler", now=None):
         for dev in devices.values():
             dev.in_scope = in_scope(dev, cfg)
         db.session.commit()
-        _finish(run, True, count, f"{count} open KEV findings on {len(devices)} devices; "
+        _finish(run, True, count, f"{count} open findings in scope on {len(devices)} devices; "
                                   f"{closed} closed since last run; {not_seen} not seen.")
         return True
     except (SpotlightError, Exception) as exc:  # noqa: BLE001 - recorded, not swallowed

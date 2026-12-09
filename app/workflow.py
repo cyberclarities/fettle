@@ -60,10 +60,12 @@ def active_exception(device_id, cve_id, day):
 
 
 def notifiable_findings_query():
-    """Open, fixable KEV findings on in-scope devices that have an owner."""
+    """Open, fixable findings in the current scope (KEV, or KEV plus High and
+    Critical) on in-scope devices that have an owner."""
+    from .scope import in_scope_clause
     return (Finding.query.join(Device)
             .filter(Finding.status.in_(OPEN_STATUSES), Finding.suppressed.is_(False),
-                    Finding.is_kev.is_(True), Finding.fix_available.is_(True),
+                    in_scope_clause(), Finding.fix_available.is_(True),
                     Device.in_scope.is_(True), Device.owner_email.isnot(None)))
 
 
@@ -93,13 +95,19 @@ def people_for_bucket(bucket, now=None):
 # ── Notices ──────────────────────────────────────────────────────────────────
 def steps_for(findings):
     """Group findings by device, and each device's findings by the step that
-    fixes them, so one Chrome update is one step however many CVEs it closes."""
+    fixes them, so one Chrome update is one step however many CVEs it closes.
+    Steps that fix a KEV finding come first and are marked: those are the
+    weaknesses attackers are using now."""
     devices = OrderedDict()
     for f in sorted(findings, key=lambda x: (x.device.hostname or "", x.cve_id)):
         dev = devices.setdefault(f.device_id, {"device": f.device, "steps": OrderedDict()})
         step = (f.remediation or "Install the latest updates, then restart").strip().rstrip(".")
         dev["steps"].setdefault(step, []).append(f)
     for dev in devices.values():
+        kev = {step for step, items in dev["steps"].items() if any(i.is_kev for i in items)}
+        order = sorted(dev["steps"].items(), key=lambda kv: kv[0] not in kev)  # stable: KEV first
+        dev["steps"] = OrderedDict(order)
+        dev["kev_steps"] = kev
         dev["says_restart"] = any("restart" in s.lower() for s in dev["steps"])
     return list(devices.values())
 
@@ -120,6 +128,7 @@ def build_notice(cycle, kind, findings, fixed=None, recheck_on=None):
     else:
         subject = f"Second notice: updates still needed on {host_text}"
     ctx = dict(cycle=cycle, kind=kind, groups=groups, fixed=fixed or [], first_name=_first_name(cycle),
+               has_kev=any(f.is_kev for f in findings), all_kev=all(f.is_kev for f in findings),
                recheck_on=recheck_on, servicedesk=cfg.get("SERVICEDESK_NAME", "the Service Desk"),
                reply_to=cfg.get("MAIL_REPLY_TO"))
     html = render_template("email/notice.html", **ctx)
