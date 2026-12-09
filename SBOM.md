@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Product** | Fettle, self-hosted KEV notice and follow-up service |
-| **Version** | 0.1.4 (`VERSION`). Components unchanged from 0.1.1; 0.1.2 moved Fettle to port 5443; 0.1.3 added the High and Critical scope switch; 0.1.4 adds the break-glass admin sign-in (standard library TOTP, no new packages) |
+| **Version** | 0.1.5 (`VERSION`). Components unchanged from 0.1.1; 0.1.2 moved Fettle to port 5443; 0.1.3 added the High and Critical scope switch; 0.1.4 added the break-glass admin sign-in (standard library TOTP, no new packages); 0.1.5 keeps the Spotlight pull when the Hosts lookup is refused, and Test Falcon checks both permissions |
 | **Publisher** | Not stated yet. Cairn and Skerry name Cyberclarities; owner to confirm for Fettle |
 | **Product license** | **None declared.** There is no `LICENSE` file. Cairn and Skerry use PolyForm Noncommercial 1.0.0; owner to decide |
-| **Source state** | `main` @ `1625cf5` ("Set KEV filters", release 0.1.3) in `cyberclarities/fettle`, plus the 0.1.4 changes, 2026-12-09 |
+| **Source state** | `main` @ `799f234` (release 0.1.4) in `cyberclarities/fettle`, plus the 0.1.5 changes, 2026-12-09 |
 | **SBOM date** | 2026-12-08 |
 | **Prepared by** | Claude (AI assistant) for Ted Mecimore. Owner review pending |
 | **Formats** | This document, plus a machine-readable SPDX 3.0.1 manifest in `_manifest/spdx_3.0/` |
@@ -193,7 +193,7 @@ Two carry obligations beyond attribution, and neither is triggered today. psycop
 6. **Tests ran on Python 3.13, not the production image.** The first `docker compose build` on the host is the first run on Python 3.12 Alpine.
 7. **SPDX manifest not made with Cairn's tool.** For a manifest made the same way as Cairn's, on the host:
    ```
-   sbom-tool generate -b ~/source/fettle -bc ~/source/fettle -pn Fettle -pv 0.1.4 -ps Cyberclarities -nsb https://cyberclarities.example/fettle -mi SPDX:3.0
+   sbom-tool generate -b ~/source/fettle -bc ~/source/fettle -pn Fettle -pv 0.1.5 -ps Cyberclarities -nsb https://cyberclarities.example/fettle -mi SPDX:3.0
    ```
    (Set `-ps` and `-nsb` to the real publisher and namespace.) That replaces `_manifest/spdx_3.0/`.
 

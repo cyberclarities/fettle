@@ -97,6 +97,11 @@ Support and resources > API clients and keys > Create API client. Two scopes, re
 `FALCON_CLIENT_ID`, `FALCON_CLIENT_SECRET`, and `FALCON_CLOUD_REGION` from the URL the console
 shows. The wrong region returns 401 with a perfectly good key.
 
+**Admin > Test Falcon** checks both permissions and names any that is missing. Without Hosts: Read
+the ingest still keeps every finding, but serial numbers aren't refreshed, so a device whose AID
+isn't in Oomnitza can't be matched by serial; the run shows a Warning saying so. Adding a permission
+to the API client doesn't change its ID or secret.
+
 Fettle starts on CISA KEV findings only. Widening to High and Critical is a switch on
 Admin > Finding scope, made later, once the KEV backlog is cleaned up; `SEVERITY_SOURCE` (default
 `cvss`) decides what counts as High and Critical. Neither needs a new CrowdStrike scope.

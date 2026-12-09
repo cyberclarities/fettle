@@ -8,7 +8,7 @@
     <p>{{ "CISA KEV findings" if not sc.expanded else "CISA KEV, Critical and High findings" }} on managed devices, from CrowdStrike Spotlight, matched to owners in Oomnitza. <span class="pill {{ 'warn' if sc.expanded else 'info' }}">Scope: {{ sc.label }}{% if sc.expanded %} ({{ sc.source }}){% endif %}</span></p>
   </div>
   <div class="filters">
-    <span class="muted small">Last ingest {{ runs.spotlight.started_at|dt if runs.spotlight else "never" }}{% if runs.spotlight and not runs.spotlight.ok %} · <span class="pill bad">failed</span>{% endif %}</span>
+    <span class="muted small">Last ingest {{ runs.spotlight.started_at|dt if runs.spotlight else "never" }}{% if runs.spotlight and not runs.spotlight.ok %} · <a href="{{ url_for('admin.index') }}"><span class="pill bad">failed</span></a>{% elif runs.spotlight and (runs.spotlight.message or '').startswith('Warning:') %} · <a href="{{ url_for('admin.index') }}"><span class="pill warn">warning</span></a>{% endif %}</span>
     {% if current_user.can('ingest') %}
     <form class="inline" method="post" action="{{ url_for('admin.run', job='ingest') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Run ingest now</button></form>
     {% endif %}

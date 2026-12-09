@@ -150,8 +150,15 @@ def ingest_spotlight(client, cfg, triggered_by="scheduler", now=None):
                 f.status = "not_seen"
                 not_seen += 1
 
-        # Serial numbers and product type from the Hosts API.
-        hosts = client.get_hosts(list(devices))
+        # Serial numbers and product type from the Hosts API. Serials are only
+        # the fallback match, so a failure here costs the fallback, never the
+        # findings: the pull is kept and the run carries a warning.
+        warning = None
+        try:
+            hosts = client.get_hosts(list(devices))
+        except SpotlightError as exc:
+            hosts, warning = {}, str(exc)
+            log.warning("Hosts lookup skipped: %s", exc)
         for aid, h in hosts.items():
             dev = devices.get(norm_aid(aid))
             if not dev:
@@ -167,8 +174,12 @@ def ingest_spotlight(client, cfg, triggered_by="scheduler", now=None):
         for dev in devices.values():
             dev.in_scope = in_scope(dev, cfg)
         db.session.commit()
-        _finish(run, True, count, f"{count} open findings in scope on {len(devices)} devices; "
-                                  f"{closed} closed since last run; {not_seen} not seen.")
+        summary = (f"{count} open findings in scope on {len(devices)} devices; "
+                   f"{closed} closed since last run; {not_seen} not seen.")
+        if warning:
+            summary = (f"Warning: serial numbers not refreshed, so devices whose AID isn't in Oomnitza "
+                       f"can't be matched by serial. {warning} | {summary}")
+        _finish(run, True, count, summary)
         return True
     except (SpotlightError, Exception) as exc:  # noqa: BLE001 - recorded, not swallowed
         db.session.rollback()

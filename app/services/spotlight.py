@@ -39,7 +39,20 @@ OPEN_FILTER = open_filter()
 
 
 class SpotlightError(RuntimeError):
-    pass
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status
+
+
+# What each call Fettle makes needs on the API client. Read only, always.
+SCOPES_NEEDED = {
+    "/spotlight/": "Vulnerabilities: Read",
+    "/devices/": "Hosts: Read",
+}
+
+
+def scope_for(path):
+    return next((scope for prefix, scope in SCOPES_NEEDED.items() if path.startswith(prefix)), None)
 
 
 class FalconClient:
@@ -108,7 +121,13 @@ class FalconClient:
                         time.sleep(min(60, max(1, int(reset) - int(time.time()))))
                         continue
                 else:
-                    raise SpotlightError(f"{path} failed: HTTP {resp.status_code} {_errors(resp)}")
+                    if resp.status_code == 403 and scope_for(path):
+                        raise SpotlightError(
+                            f"The Falcon API client is missing {scope_for(path)} ({path} answered HTTP 403). "
+                            "Add it under Support and resources > API clients and keys; the key itself "
+                            "does not change.", status=403)
+                    raise SpotlightError(f"{path} failed: HTTP {resp.status_code} {_errors(resp)}",
+                                         status=resp.status_code)
             time.sleep(min(30, 2 ** attempt))
         raise SpotlightError(f"{path} failed after {attempts} attempts: {last}")
 
@@ -147,10 +166,30 @@ class FalconClient:
         return out
 
     def test_connection(self):
-        body = self._get("/spotlight/queries/vulnerabilities/v1",
-                         [("filter", "cve.is_cisa_kev:true+status:['open','reopen']"), ("limit", 1)])
-        total = ((body.get("meta") or {}).get("pagination") or {}).get("total")
-        return f"Connected to {self.base_url}. Open KEV findings in Spotlight: {total if total is not None else 'unknown'}."
+        """Check every permission Fettle uses, and name any that is missing.
+        Sign-in problems (wrong key, wrong region) raise straight away."""
+        missing, total = [], None
+        try:
+            body = self._get("/spotlight/queries/vulnerabilities/v1",
+                             [("filter", "cve.is_cisa_kev:true+status:['open','reopen']"), ("limit", 1)])
+            total = ((body.get("meta") or {}).get("pagination") or {}).get("total")
+        except SpotlightError as exc:
+            if exc.status != 403:
+                raise
+            missing.append(SCOPES_NEEDED["/spotlight/"])
+        try:
+            self._get("/devices/queries/devices/v1", [("limit", 1)])
+        except SpotlightError as exc:
+            if exc.status != 403:
+                raise
+            missing.append(SCOPES_NEEDED["/devices/"])
+        if missing:
+            raise SpotlightError(
+                f"Signed in to {self.base_url}, but the API client is missing {' and '.join(missing)}. "
+                "Add it under Support and resources > API clients and keys; the key itself does not change.",
+                status=403)
+        return (f"Connected to {self.base_url}. Vulnerabilities: Read and Hosts: Read both work. "
+                f"Open KEV findings in Spotlight: {total if total is not None else 'unknown'}.")
 
 
 def _errors(resp):

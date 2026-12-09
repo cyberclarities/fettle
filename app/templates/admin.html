@@ -57,7 +57,7 @@
     <thead><tr><th>Job</th><th>Started</th><th>By</th><th>Result</th><th>Records</th><th>Message</th></tr></thead>
     <tbody>{% for r in runs %}
       <tr><td>{{ r.job }}</td><td class="nowrap">{{ r.started_at|dt }}</td><td>{{ r.triggered_by or "" }}</td>
-      <td>{% if r.ok %}<span class="pill ok">OK</span>{% elif r.ok is none %}<span class="pill muted">Running</span>{% else %}<span class="pill bad">Failed</span>{% endif %}</td>
+      <td>{% if r.ok and (r.message or '').startswith('Warning:') %}<span class="pill warn">Warning</span>{% elif r.ok %}<span class="pill ok">OK</span>{% elif r.ok is none %}<span class="pill muted">Running</span>{% else %}<span class="pill bad">Failed</span>{% endif %}</td>
       <td class="mono">{{ r.records or 0 }}</td><td class="small">{{ r.message or "" }}</td></tr>
     {% else %}<tr><td colspan="6" class="empty">Nothing has run yet.</td></tr>{% endfor %}</tbody>
   </table></div>
