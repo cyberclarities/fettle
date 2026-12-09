@@ -4,7 +4,7 @@
 <nav class="small muted" aria-label="Breadcrumb"><a href="{{ url_for('waves.index') }}">Notices &amp; waves</a> / Notice {{ notice.id }}</nav>
 <div class="row">
   <section class="card grow1">
-    <h2>{{ {"first": "First notice", "second": "Second notice", "dry_run": "Dry-run copy", "servicedesk_list": "Service Desk list"}.get(notice.kind, notice.kind) }}</h2><div class="sub"></div>
+    <h2>{{ {"first": "First notice", "second": "Second notice", "dry_run": "Dry-run copy", "servicedesk_list": "Service Desk list", "breakglass_alert": "Break-glass alert"}.get(notice.kind, notice.kind) }}</h2><div class="sub"></div>
     <div class="kv"><span>From</span><span>{{ config.MAIL_FROM_NAME }} &lt;{{ config.MAIL_FROM }}&gt;</span></div>
     <div class="kv"><span>Reply-To</span><span>{{ config.MAIL_REPLY_TO or "—" }}</span></div>
     <div class="kv"><span>To</span><span>{{ notice.to_addrs }}</span></div>

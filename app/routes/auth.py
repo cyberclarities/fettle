@@ -2,6 +2,7 @@
 so removing someone from a group takes effect the next time they sign in, and
 deactivating them in Fettle takes effect on their next request."""
 
+from datetime import timedelta
 from urllib.parse import urlparse
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, session, url_for
@@ -54,6 +55,11 @@ def _sign_in(email, name, role):
         db.session.add(user)
         db.session.flush()
         audit("user_created", f"{email} role={role}", actor=email)
+    elif user.is_breakglass:
+        # The break-glass account only ever signs in through its own page.
+        audit("sign_in_refused", f"{email}: Entra sign-in to the break-glass account", actor=email)
+        db.session.commit()
+        return None
     elif not user.active:
         audit("sign_in_refused", f"{email} is deactivated", actor=email)
         db.session.commit()
@@ -76,7 +82,7 @@ def login():
         return redirect(url_for("main.dashboard"))
     session["next"] = _safe_next(request.args.get("next"))
     return render_template("login.html", sso=bool(current_app.extensions.get("fettle_oauth")),
-                           dev=current_app.config.get("DEV_LOGIN"))
+                           dev=current_app.config.get("DEV_LOGIN"), breakglass=breakglass_available())
 
 
 @auth_bp.route("/auth/oidc/login")
@@ -106,6 +112,92 @@ def oidc_callback():
     if not _sign_in(email, info.get("name"), role):
         return render_template("login.html", sso=True, refused=True), 403
     return redirect(_safe_next(session.pop("next", None)))
+
+
+# ── Break-glass ──────────────────────────────────────────────────────────────
+def breakglass_available():
+    if not current_app.config.get("BREAKGLASS_ENABLED"):
+        return False
+    return User.query.filter_by(is_breakglass=True, active=True).count() > 0
+
+
+def breakglass_alert(event, detail):
+    """Audit it, log it, and email the security team. Mail may be the thing
+    that is broken, so a failed send is recorded and never blocks sign-in."""
+    from ..models import Notice
+    from ..workflow import deliver
+    cfg = current_app.config
+    current_app.logger.warning("BREAK-GLASS %s: %s", event, detail)
+    to = cfg.get("BREAKGLASS_ALERT_TO") or cfg.get("DRY_RUN_TO") or []
+    when = utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    subject = f"Fettle break-glass {event.replace('_', ' ')}"
+    text = (f"Fettle break-glass account: {event.replace('_', ' ')} at {when}.\n{detail}\n\n"
+            "If this was not expected, deactivate the account on Admin, or on the host: "
+            "docker compose exec web flask breakglass disable")
+    html = "<p>" + text.replace("\n\n", "</p><p>").replace("\n", "<br>") + "</p>"
+    deliver(Notice(kind="breakglass_alert", to_addrs=", ".join(to) or "(BREAKGLASS_ALERT_TO not set)",
+                   subject=subject, body_html=html, body_text=text))
+
+
+@auth_bp.route("/auth/break-glass", methods=["GET", "POST"])
+def break_glass():
+    """Emergency sign-in when Entra is down: username, password and an
+    authenticator code. Same lockout rules as Cairn's local login."""
+    from .. import totp
+    if not breakglass_available():
+        abort(404)
+    if current_user.is_authenticated:
+        return redirect(url_for("main.dashboard"))
+    if request.method == "GET":
+        return render_template("break_glass.html")
+
+    cfg = current_app.config
+    ip = request.remote_addr or "unknown"
+    username = (request.form.get("username") or "").strip().lower()
+    password = request.form.get("password") or ""
+    code = request.form.get("code") or ""
+    user = User.query.filter_by(username=username, is_breakglass=True).first() if username else None
+
+    if user and user.is_locked_out():
+        audit("breakglass_blocked_locked", f"ip={ip}", actor=f"breakglass:{username}")
+        db.session.commit()
+        flash("This account is locked after repeated failed attempts. Wait, or reset it on the host.", "error")
+        return render_template("break_glass.html"), 429
+
+    step = None
+    if user and user.active and user.check_password(password):
+        step = totp.verify(user.totp_secret, code, last_step=user.totp_last_step)
+    if step is not None:
+        user.failed_login_count, user.locked_until = 0, None
+        user.totp_last_step, user.last_login = step, utcnow()
+        audit("breakglass_sign_in", f"ip={ip}", actor=f"breakglass:{username}")
+        db.session.commit()
+        breakglass_alert("sign_in", f"Account: {username}\nFrom: {ip}")
+        db.session.commit()
+        session.clear()
+        session.permanent = True
+        session["breakglass_at"] = utcnow().isoformat()
+        login_user(user)
+        return redirect(url_for("main.dashboard"))
+
+    # One message for every failure: never says which part was wrong.
+    if user:
+        user.failed_login_count = (user.failed_login_count or 0) + 1
+        if user.failed_login_count >= cfg["LOGIN_MAX_ATTEMPTS"]:
+            user.locked_until = utcnow() + timedelta(minutes=cfg["LOGIN_LOCKOUT_MINUTES"])
+            user.failed_login_count = 0
+            audit("breakglass_lockout", f"ip={ip}", actor=f"breakglass:{username}")
+            db.session.commit()
+            breakglass_alert("lockout", f"Account: {username}\nFrom: {ip}\n"
+                                        f"{cfg['LOGIN_MAX_ATTEMPTS']} failed attempts; locked for "
+                                        f"{cfg['LOGIN_LOCKOUT_MINUTES']} minutes.")
+        else:
+            audit("breakglass_failed", f"ip={ip} attempt={user.failed_login_count}", actor=f"breakglass:{username}")
+    else:
+        audit("breakglass_failed_unknown", f"ip={ip} username={username[:64]}", actor="anonymous")
+    db.session.commit()
+    flash("Those details didn't work.", "error")
+    return render_template("break_glass.html"), 401
 
 
 @auth_bp.route("/auth/dev-login", methods=["POST"])

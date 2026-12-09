@@ -132,6 +132,42 @@ docker compose logs -f web
 The scheduler runs the ingest at `INGEST_HOUR:INGEST_MINUTE` (local `TIMEZONE`), reviews 45
 minutes later, and the Service Desk list on `SERVICEDESK_LIST_DAY`.
 
+## 8. Break-glass admin (for when Entra sign-in is down)
+
+One local admin account that signs in with a password and an authenticator code, on its own page,
+for the day Entra or the sign-in app registration is broken. It exists only if you create it here,
+on the host:
+
+```sh
+docker compose exec web flask breakglass create fettle-glass
+```
+
+It asks for a password (16 characters at least), shows a secret to add to an authenticator app, and
+asks for a code from the app to prove it was added. Then store the password and the authenticator
+where two people can reach them in an outage, apart from each other: the password in the team vault,
+the authenticator on a phone or token kept by someone else, or both in a sealed envelope.
+
+When it's used:
+
+- A **Microsoft sign-in down? Emergency sign-in** link appears on the sign-in page.
+- The session lasts `BREAKGLASS_SESSION_MINUTES` (60) and shows a red banner on every page.
+- Every sign-in and every lockout is in the audit log and emails `BREAKGLASS_ALERT_TO` (the
+  security team; `DRY_RUN_TO` when blank). If mail is what's broken, the alert is still logged.
+- Five wrong attempts lock it for 15 minutes. Each code works once.
+
+Housekeeping, all on the host:
+
+```sh
+docker compose exec web flask breakglass status
+docker compose exec web flask breakglass reset-password
+docker compose exec web flask breakglass reset-totp     # new authenticator; the old one stops working
+docker compose exec web flask breakglass disable        # or Deactivate on the Admin page
+docker compose exec web flask breakglass enable         # also clears a lockout
+```
+
+Test it once after setup, and again whenever the password or authenticator changes. An emergency
+account nobody has tried is a guess. Set `BREAKGLASS_ENABLED=false` to turn the page off entirely.
+
 ## Backups
 
 The database holds the notice log and audit evidence (keep 13 months). Back up the

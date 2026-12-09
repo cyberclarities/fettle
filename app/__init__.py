@@ -95,6 +95,33 @@ def create_app(overrides=None):
         return {"fettle_version": app.config["FETTLE_VERSION"], "nav_counts": nav_counts,
                 "scope_info": scope_info, "finding_class": finding_class}
 
+    @app.before_request
+    def end_breakglass_session():
+        """Break-glass sessions last BREAKGLASS_SESSION_MINUTES, whatever the
+        normal session length is."""
+        from datetime import datetime, timedelta
+
+        from flask import flash, redirect, request, session, url_for
+        from flask_login import current_user, logout_user
+
+        from .models import utcnow
+        if request.endpoint in ("static", "health") or not current_user.is_authenticated:
+            return None
+        if not getattr(current_user, "is_breakglass", False):
+            return None
+        started = session.get("breakglass_at")
+        limit = timedelta(minutes=app.config["BREAKGLASS_SESSION_MINUTES"])
+        try:
+            expired = started is None or utcnow() - datetime.fromisoformat(started) > limit
+        except ValueError:
+            expired = True
+        if expired:
+            logout_user()
+            session.clear()
+            flash("The break-glass session has ended. Sign in again if you still need it.", "error")
+            return redirect(url_for("auth.login"))
+        return None
+
     from .views import register_filters
     register_filters(app)
     _register_security_headers(app)
@@ -152,6 +179,118 @@ def _register_cli(app):
         """Run the day 7 and day 14 reviews now."""
         from .workflow import run_reviews
         click.echo(run_reviews(triggered_by="cli"))
+
+    import getpass
+
+    breakglass = click.Group("breakglass", help="The emergency admin account, for when Entra sign-in is down.")
+    app.cli.add_command(breakglass)
+
+    def _bg(username=None):
+        from .models import User
+        q = User.query.filter_by(is_breakglass=True)
+        return q.filter_by(username=username).first() if username else q.first()
+
+    def _ask_password():
+        while True:
+            pw = getpass.getpass("New password (at least 16 characters): ")
+            if len(pw) < 16:
+                click.echo("Too short.")
+                continue
+            if getpass.getpass("Again: ") != pw:
+                click.echo("They don't match.")
+                continue
+            return pw
+
+    def _enrol(user):
+        from . import totp
+        secret = totp.new_secret()
+        click.echo("\nAdd this to an authenticator app (manual entry, time-based, 6 digits):")
+        click.echo(f"  Secret: {secret}")
+        click.echo(f"  Or URI: {totp.provisioning_uri(secret, user.username)}\n")
+        for _ in range(3):
+            step = totp.verify(secret, click.prompt("Code from the app, to confirm"))
+            if step is not None:
+                user.totp_secret, user.totp_last_step = secret, step
+                return True
+            click.echo("That code didn't match. Check the app's clock and try again.")
+        return False
+
+    @breakglass.command("create")
+    @click.argument("username")
+    def bg_create(username):
+        """Create the break-glass admin. Run on the host, in the web container."""
+        from .models import User, audit
+        username = username.strip().lower()
+        if _bg():
+            click.echo("A break-glass account already exists. Use reset-password or reset-totp.")
+            return
+        user = User(email=f"{username}@breakglass.local", name="Break-glass admin", role="admin",
+                    is_breakglass=True, username=username)
+        user.set_password(_ask_password())
+        if not _enrol(user):
+            click.echo("Not created: the authenticator code never matched.")
+            return
+        db.session.add(user)
+        audit("breakglass_created", username, actor="cli")
+        db.session.commit()
+        click.echo(f"Break-glass account '{username}' created. Store the password and the authenticator "
+                   "where two people can reach them in an outage (a sealed envelope, a shared vault).")
+
+    @breakglass.command("reset-password")
+    def bg_reset_password():
+        from .models import audit
+        user = _bg() or click.echo("No break-glass account.")
+        if not user:
+            return
+        user.set_password(_ask_password())
+        user.failed_login_count, user.locked_until = 0, None
+        audit("breakglass_password_reset", user.username, actor="cli")
+        db.session.commit()
+        click.echo("Password changed and lockout cleared.")
+
+    @breakglass.command("reset-totp")
+    def bg_reset_totp():
+        from .models import audit
+        user = _bg() or click.echo("No break-glass account.")
+        if not user:
+            return
+        if _enrol(user):
+            audit("breakglass_totp_reset", user.username, actor="cli")
+            db.session.commit()
+            click.echo("Authenticator replaced. The old one no longer works.")
+
+    @breakglass.command("disable")
+    def bg_disable():
+        from .models import audit
+        user = _bg() or click.echo("No break-glass account.")
+        if not user:
+            return
+        user.active = False
+        audit("breakglass_disabled", user.username, actor="cli")
+        db.session.commit()
+        click.echo("Disabled. Any session it has ends on its next request.")
+
+    @breakglass.command("enable")
+    def bg_enable():
+        from .models import audit
+        user = _bg() or click.echo("No break-glass account.")
+        if not user:
+            return
+        user.active, user.failed_login_count, user.locked_until = True, 0, None
+        audit("breakglass_enabled", user.username, actor="cli")
+        db.session.commit()
+        click.echo("Enabled, lockout cleared.")
+
+    @breakglass.command("status")
+    def bg_status():
+        user = _bg()
+        if not user:
+            click.echo("No break-glass account.")
+            return
+        state = "active" if user.active else "disabled"
+        lock = f", locked until {user.locked_until:%Y-%m-%d %H:%M} UTC" if user.is_locked_out() else ""
+        last = f"{user.last_login:%Y-%m-%d %H:%M} UTC" if user.last_login else "never"
+        click.echo(f"{user.username}: {state}{lock}; last used {last}.")
 
     @app.cli.command("servicedesk-list")
     def servicedesk_cmd():

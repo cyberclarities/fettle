@@ -102,7 +102,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip { padding: 6px 12px; border-radius: 999px; border: 1px solid #C9D2DE; background: #fff; color: var(--text); font-size: 12px; font-weight: 500; text-decoration: none; }
 .chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
-.fld, select, input[type=text], input[type=search], input[type=date], textarea {
+.fld, select, input[type=text], input[type=password], input[type=search], input[type=date], textarea {
   padding: 8px 10px; border: 1px solid #C9D2DE; border-radius: 8px; font: 13px var(--font); background: #fff; color: var(--text); }
 textarea { width: 100%; min-height: 70px; }
 label.lbl { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -165,3 +165,5 @@ form.inline { display: inline; margin: 0; }
 .sheet h2 { margin: 18px 0 8px; }
 .sheet .filters span { text-align: center; }
 .kv .mono { word-break: break-all; text-align: right; }
+/* Break-glass session: impossible to miss */
+.bg-banner { background: #A11D1D; color: #fff; border-radius: 8px; padding: 12px 16px; }

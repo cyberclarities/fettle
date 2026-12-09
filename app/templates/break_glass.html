@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency sign-in · Fettle</title>
+<link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='fettle.css') }}">
+</head>
+<body>
+<div class="login">
+  <form class="card stack" method="post" action="{{ url_for('auth.break_glass') }}" autocomplete="off">
+    <img src="{{ url_for('static', filename='icons/fettle-icon.svg') }}" alt="" class="center">
+    <h1>Emergency sign-in</h1>
+    <p class="muted small">For when Entra sign-in is down. Every use is logged and the security team is emailed.</p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}<div class="flash error">{{ m }}</div>{% endfor %}{% endwith %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="lbl">Username<input type="text" name="username" required autocomplete="username" autocapitalize="none"></label>
+    <label class="lbl">Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <label class="lbl">Authenticator code<input type="text" name="code" required inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" autocomplete="one-time-code"></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <a class="small" href="{{ url_for('auth.login') }}">Back to Microsoft sign-in</a>
+  </form>
+</div>
+</body>
+</html>

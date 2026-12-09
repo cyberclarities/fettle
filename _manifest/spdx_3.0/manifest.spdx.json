@@ -5,7 +5,7 @@
       "type": "CreationInfo",
       "@id": "_:creationinfo",
       "specVersion": "3.0.1",
-      "created": "2026-12-09T19:00:00Z",
+      "created": "2026-12-09T21:00:00Z",
       "createdBy": [
         "https://spdx.org/spdxdocs/fettle/Organization-f7cfd642258f7bb08187"
       ],
@@ -30,7 +30,7 @@
       "spdxId": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
       "creationInfo": "_:creationinfo",
       "name": "Fettle",
-      "software_packageVersion": "0.1.3",
+      "software_packageVersion": "0.1.4",
       "software_primaryPurpose": "application",
       "software_copyrightText": "NOASSERTION",
       "description": "Self-hosted KEV notice and follow-up service"
@@ -699,12 +699,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "6f7d4a7abacf59b8792757a22b297481542008a0a8ef25208f53c12e4ec52295"
+          "hashValue": "731831dc52a438e88d559a8d694abbe9e96b1ebe43a6dac32fc82ade081dab0f"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "3d03997d05fb7e69d51472720df4c89128214304"
+          "hashValue": "f7b86dbef9605936bcd650b8d3fa0efa0e83a931"
         }
       ]
     },
@@ -735,12 +735,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "b0ca7083ef2ff048a78a29bd3dc9530092dfad552cf28e0b037d7cb7c5cd6b76"
+          "hashValue": "1b716f5de2131e6ca56ba7bfbfcfa180b8f9aa5f6447d8258136277f072a1464"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "2589ba4d9d6fe60373f9dcd072eba5b13985a377"
+          "hashValue": "65059ec728e6b31629dad74deadc9e7cb719940b"
         }
       ]
     },
@@ -771,12 +771,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "f7ff7bffc0d1c6f6e7b3a417fabbd6851bd6e093f565e4e3643e53dd17deccb8"
+          "hashValue": "85ae1877fdd0d69fde61f643e7526d4d6e637383906e334c9e0e3210aca1ce47"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "05c531116f51ec40f7e749b642232d85b9b1a6e7"
+          "hashValue": "09cb486d6672443b8a1053f47ba26ffa53808257"
         }
       ]
     },
@@ -807,12 +807,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "309e02ceb84d508dd9f9cc9523cf0aae08c4309937f2b719d022b270e1bd52f0"
+          "hashValue": "d62e883388a3419b9ea56d9f983ba652d8ef6d424ae2e4b8a19c4f0e67b2fbcd"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "1162033b0f320e4f6440a948e882a0de06ceeaaf"
+          "hashValue": "06fecff5b7ae231cab5e4ece6ac22338b7646519"
         }
       ]
     },
@@ -825,12 +825,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "bc6dc5a910549bf6f800678a161bfc6ed4c7d83663945a402919121f26a96bfe"
+          "hashValue": "6f470fae30880243cdde071639db52478d127960507d046d7f945f7c06ba1c48"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "9dd32f2e184f002eb893ecc45844517514e99d85"
+          "hashValue": "6004c8a1a377a8f910cf582e4706d6a70b762da5"
         }
       ]
     },
@@ -843,12 +843,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "2d2454ef0edeb462a6ce8b25d387aaa74df08093d5cea0428a10ce55510c6326"
+          "hashValue": "8a3dad16d348c163566a456fcf650d85d7aeeda5e53d01ee1fa8dc15212915a7"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "ea46a940d26adb5275ba6a35b6c095f8b0d58963"
+          "hashValue": "ba8043614e15c7a5ba62d8426ceaaa66647effa7"
         }
       ]
     },
@@ -951,12 +951,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "e07418cdc404a6e437fb89a3273f8f66635ee47f00c1032d25e789d2cc8d424c"
+          "hashValue": "ec61d79d017f1534b288f11fcb14a8432e35567008c2f0c298ada3bca6a0289f"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "83efb8cb9971b577c9a71baa593820b91f4c793d"
+          "hashValue": "9401a5d480db608fc9a566f8c4c99ff0f71ad686"
         }
       ]
     },
@@ -969,12 +969,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "14f03d88aeee185d68598fc5f31ac236e2551d45b10e7effc4e6e1077254a1ba"
+          "hashValue": "983fd3502a39891a441507b061abdb768f1a7cee7d5a520103592f11baff5f10"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "3f7c44cd2b452d8f3bed6d994b34a74fd27a0503"
+          "hashValue": "950f95b33bd874ca75cc01af4a0079afa14ea11d"
         }
       ]
     },
@@ -1005,12 +1005,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "ec8b7e83e42f6b27708689a312c0850d36758b69ba8596cfa24e8884ee290464"
+          "hashValue": "beb7bf62999c1af0d946f16948af9962730e28e8ae8d1a7c98e9f5da88101286"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "276cd5990161790cdb04486f1a3f2b8148dda121"
+          "hashValue": "d048d8affbde9297383ad1f8994992d1b93aef68"
         }
       ]
     },
@@ -1047,6 +1047,24 @@
           "type": "Hash",
           "algorithm": "sha1",
           "hashValue": "5faa3975a2eb88815234f0c3800805e6e55eb0cb"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-087959ccb422deb8747d",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/totp.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "d80f0abe9cd36a3a9cec59ce859d6dd8b05a51e9a6579741198746fbf5983246"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "84da8c8d80380592f545518c028b7e809272bc40"
         }
       ]
     },
@@ -1131,12 +1149,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "e533dac3fb1f375bbdb0fe148f1d9c02fd70125bf7abc1b3efcd766083d574eb"
+          "hashValue": "8a7e01a3546d7fc44bce27153cd74be7d0318a7ce02d09f3a9d3cf41cacef5f2"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "07f5453a5d4c73952bb27bd434277a5790b10cc4"
+          "hashValue": "a7bab2225c62f9905dd379e0f4a220b21d3812cc"
         }
       ]
     },
@@ -1311,12 +1329,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "2239ede0da0142c1bf9abd8eec5d6036bbfe0cf93ac5d191f0796d9dcc091e41"
+          "hashValue": "bf2f8206caee95c485707668e972881f1f4ef5e1d200bbee994b1de2a8f35d5d"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "e8b54520bda103db515af17c723d60c23928caee"
+          "hashValue": "d173cf44d5a4a6c56a38d347f90d41bd63a4e39d"
         }
       ]
     },
@@ -1473,12 +1491,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "c7626a5d519a90eec26b929d869f872baf39bd28f34546b898173e62d4c8332d"
+          "hashValue": "fbee5bd6a7e62bae45e80fb4fe0da8d1f111e879e6d5b23a035c2a57c0b3afff"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "d4d158679ccce2256ada1d5f5955d057ad7938fc"
+          "hashValue": "c06dcaf3d583f9c1f69fc5770cf9c5731495bb8e"
         }
       ]
     },
@@ -1491,12 +1509,30 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "3cb45bc8b228506ed1b70c4d08fcdf2dc00436e4b58983eea667c432eca455ff"
+          "hashValue": "b33df351bf11215327a476a85db87f2d5b7224f2197d3854e76e8a0e98d67fe6"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "492653793924757a6e22561002080143d53e3e95"
+          "hashValue": "3bb582eef659213e09937d3a546b93de010d3997"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-33de34a4200b42e04b13",
+      "creationInfo": "_:creationinfo",
+      "name": "./app/templates/break_glass.html",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "44e54c172d68291f902921b487b2fc71bc097e0071369955f14563114cffe582"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "c55e3d9114dd4479ccc24a48d15971450f328573"
         }
       ]
     },
@@ -1617,12 +1653,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "5dd0deba9da2224e6ff8f4242c2dcab81a9f097468282bab33f0baf1e1259852"
+          "hashValue": "2251353035625a55f4c43890f461438a06294c7969b2af9aca721b5be7578e34"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "a21cb6a2a6edf09d789dd7e4863e3b64a183c51d"
+          "hashValue": "7d07a64a9e651e33eb4754fdcb19deb4c4e6a356"
         }
       ]
     },
@@ -1635,12 +1671,12 @@
         {
           "type": "Hash",
           "algorithm": "sha256",
-          "hashValue": "c72cd4d298b3388b101b8621d97c9483d04f85a263d9efae11b10e61fcfd73f0"
+          "hashValue": "59b137ad9bec3ec7f9a5d3527315a2dd5a0d6d626015ead47e0eea392a66387d"
         },
         {
           "type": "Hash",
           "algorithm": "sha1",
-          "hashValue": "a91b455eb4d8b82535655c7ee3d0d6e65d6ad7fc"
+          "hashValue": "60293e1f98ba9f8066a3c6d0b491a39744513ab3"
         }
       ]
     },
@@ -1880,6 +1916,24 @@
     },
     {
       "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-0885f149240f8114d4e9",
+      "creationInfo": "_:creationinfo",
+      "name": "./migrations/versions/769520026250_break_glass_account.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "8f28a077473749a3db321045e74b549a67c13a2261c8c5dc788e9c65de5633ec"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "ee1e01a334fffd7f6b4a5aefe2cdb05e40881e08"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
       "spdxId": "https://spdx.org/spdxdocs/fettle/File-ee398c2c17cca217a631",
       "creationInfo": "_:creationinfo",
       "name": "./migrations/versions/f3239782ea37_initial_schema.py",
@@ -1947,6 +2001,24 @@
           "type": "Hash",
           "algorithm": "sha1",
           "hashValue": "fc15c51a95bfa6bfd3ba59d849d555129b67274f"
+        }
+      ]
+    },
+    {
+      "type": "software_File",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/File-4b69018b7d331498cb93",
+      "creationInfo": "_:creationinfo",
+      "name": "./tests/test_breakglass.py",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "d05fe516d1ee1c0269c778e86bd9e75d455dc401ea9a89a88af273ebc113f9d9"
+        },
+        {
+          "type": "Hash",
+          "algorithm": "sha1",
+          "hashValue": "22ffb53d57d379a226861663441b2224aafd45a2"
         }
       ]
     },
@@ -2066,14 +2138,14 @@
     },
     {
       "type": "SpdxDocument",
-      "spdxId": "https://spdx.org/spdxdocs/fettle/SpdxDocument-9eaf4805124d5df0fd53",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/SpdxDocument-9f9f83f7616df219d974",
       "creationInfo": "_:creationinfo",
-      "name": "Fettle 0.1.3",
+      "name": "Fettle 0.1.4",
       "rootElement": [
         "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1"
       ],
       "dataLicense": "https://spdx.org/spdxdocs/fettle/License-6e237c55b0583cb7bba0",
-      "comment": "Namespace https://spdx.org/spdxdocs/fettle/43bd76b6-5c62-5503-bb3e-13b77019bce4"
+      "comment": "Namespace https://spdx.org/spdxdocs/fettle/54f3ed1f-97ef-51ae-8dc1-431c468bac70"
     },
     {
       "type": "Relationship",
@@ -3207,6 +3279,16 @@
     },
     {
       "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-e32ed6a27f8c03969534",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-087959ccb422deb8747d"
+      ]
+    },
+    {
+      "type": "Relationship",
       "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-7a7a449d49a15d3380a7",
       "creationInfo": "_:creationinfo",
       "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
@@ -3457,6 +3539,16 @@
     },
     {
       "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-53c97435d84fe8f6e0ae",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-33de34a4200b42e04b13"
+      ]
+    },
+    {
+      "type": "Relationship",
       "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-fccb1880bace80d62427",
       "creationInfo": "_:creationinfo",
       "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
@@ -3667,6 +3759,16 @@
     },
     {
       "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-6d57e014f45eb80bedc6",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-0885f149240f8114d4e9"
+      ]
+    },
+    {
+      "type": "Relationship",
       "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-16458c4f3c591cc92f0f",
       "creationInfo": "_:creationinfo",
       "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
@@ -3703,6 +3805,16 @@
       "relationshipType": "contains",
       "to": [
         "https://spdx.org/spdxdocs/fettle/File-04c49a675a1ca7c16e55"
+      ]
+    },
+    {
+      "type": "Relationship",
+      "spdxId": "https://spdx.org/spdxdocs/fettle/Relationship-d5ac2f5f5f0dd81e779a",
+      "creationInfo": "_:creationinfo",
+      "from": "https://spdx.org/spdxdocs/fettle/Package-ca03c3f4cac7c2ca9af1",
+      "relationshipType": "contains",
+      "to": [
+        "https://spdx.org/spdxdocs/fettle/File-4b69018b7d331498cb93"
       ]
     },
     {

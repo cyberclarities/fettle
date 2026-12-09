@@ -44,9 +44,31 @@ class User(UserMixin, db.Model):
     created_at = db.Column(db.DateTime, default=utcnow)
     last_login = db.Column(db.DateTime)
 
+    # Break-glass: the one local account, for when Entra sign-in is down.
+    # Created only with `flask breakglass create` on the host. Password and an
+    # authenticator code, both required. Entra sign-in never touches it.
+    is_breakglass = db.Column(db.Boolean, nullable=False, default=False)
+    username = db.Column(db.String(64), unique=True)
+    password_hash = db.Column(db.String(255))
+    totp_secret = db.Column(db.String(64))
+    totp_last_step = db.Column(db.BigInteger)
+    failed_login_count = db.Column(db.Integer, nullable=False, default=0)
+    locked_until = db.Column(db.DateTime)
+
     @property
     def is_active(self):
         return bool(self.active)
+
+    def is_locked_out(self):
+        return bool(self.locked_until and self.locked_until > utcnow())
+
+    def set_password(self, password):
+        from werkzeug.security import generate_password_hash
+        self.password_hash = generate_password_hash(password, method="scrypt")
+
+    def check_password(self, password):
+        from werkzeug.security import check_password_hash
+        return bool(self.password_hash) and check_password_hash(self.password_hash, password)
 
     def can(self, action):
         allowed = {

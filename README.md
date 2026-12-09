@@ -73,6 +73,11 @@ to be evaluated about 90 days after go-live (ROADMAP.md).
 
 From Entra group membership at each sign-in. Someone in none of the four groups can't sign in.
 
+One exception: the **break-glass** admin, a local account for when Entra sign-in is down. It is
+created only on the host (`flask breakglass create`), needs a password and an authenticator code,
+lasts 60 minutes a session, shows a red banner, and emails the security team every time it's used.
+SETUP.md section 8.
+
 | Role | Can |
 |---|---|
 | admin | Everything, including **releasing** waves, connection tests, deactivating people |

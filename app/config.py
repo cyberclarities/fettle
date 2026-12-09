@@ -91,6 +91,15 @@ class Config:
         c["OIDC_ANALYST_GROUP"] = os.environ.get("OIDC_ANALYST_GROUP", "")
         c["OIDC_SERVICEDESK_GROUP"] = os.environ.get("OIDC_SERVICEDESK_GROUP", "")
         c["OIDC_VIEWER_GROUP"] = os.environ.get("OIDC_VIEWER_GROUP", "")
+        # Break-glass admin, for when Entra sign-in is down. The account only
+        # exists if someone creates it on the host (`flask breakglass create`);
+        # this switch turns the page off entirely even then.
+        c["BREAKGLASS_ENABLED"] = _bool("BREAKGLASS_ENABLED", "true")
+        c["BREAKGLASS_SESSION_MINUTES"] = _int("BREAKGLASS_SESSION_MINUTES", 60)
+        # Who is emailed when it is used or locked. Defaults to DRY_RUN_TO.
+        c["BREAKGLASS_ALERT_TO"] = _list("BREAKGLASS_ALERT_TO")
+        c["LOGIN_MAX_ATTEMPTS"] = _int("LOGIN_MAX_ATTEMPTS", 5)
+        c["LOGIN_LOCKOUT_MINUTES"] = _int("LOGIN_LOCKOUT_MINUTES", 15)
         # Local development only: sign in as an admin without Entra. Refused at
         # startup unless ALLOW_INSECURE_SECRET_KEY is also set.
         c["DEV_LOGIN"] = _bool("FETTLE_DEV_LOGIN")

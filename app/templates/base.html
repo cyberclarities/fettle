@@ -31,11 +31,14 @@
   </nav>
   <div class="side-foot">
     {% block sidefoot %}{% endblock %}
-    <div><span>Signed in with Entra</span><b>{{ current_user.name or current_user.email }} · {{ current_user.role }}</b></div>
+    <div><span>{{ "Emergency account" if current_user.is_breakglass else "Signed in with Entra" }}</span><b>{{ current_user.name or current_user.email }} · {{ current_user.role }}</b></div>
     <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="linkbtn" type="submit">Sign out</button></form>
   </div>
 </aside>
 <main class="main">
+  {% if current_user.is_breakglass %}
+  <div class="bg-banner" role="alert"><b>Break-glass session.</b> You are signed in with the emergency account, not Entra. It ends {{ config.BREAKGLASS_SESSION_MINUTES }} minutes after sign-in, and everything you do is logged. Sign out when the outage is handled.</div>
+  {% endif %}
   {% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, m in msgs %}
   <div class="flash {{ 'error' if cat == 'error' else 'ok' }}" role="status">{{ m }}</div>
   {% endfor %}{% endwith %}

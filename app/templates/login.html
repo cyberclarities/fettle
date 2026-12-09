@@ -21,6 +21,9 @@
     {% else %}
       <p class="small muted">Entra sign-in is not configured. Set OIDC_CLIENT_ID and friends in .env (SETUP.md section 3).</p>
     {% endif %}
+    {% if breakglass %}
+      <a class="small muted" href="{{ url_for('auth.break_glass') }}">Microsoft sign-in down? Emergency sign-in</a>
+    {% endif %}
     {% if dev %}
       <form method="post" action="{{ url_for('auth.dev_login') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Local developer sign-in</button></form>
     {% endif %}

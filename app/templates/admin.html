@@ -80,9 +80,9 @@
   <section class="card flush grow1">
     <div class="head pad-head"><h2>People who have signed in</h2></div>
     <div class="scroll"><table class="t">
-      <thead><tr><th>Person</th><th>Role (from Entra group)</th><th>Last sign-in</th><th></th></tr></thead>
+      <thead><tr><th>Person</th><th>Role</th><th>Last sign-in</th><th></th></tr></thead>
       <tbody>{% for u in users %}
-        <tr><td>{{ u.name or "" }}<div class="sub">{{ u.email }}</div></td><td>{{ u.role }}</td><td class="nowrap">{{ u.last_login|dt }}</td>
+        <tr><td>{{ u.name or "" }}{% if u.is_breakglass %} <span class="pill bad">Break-glass</span>{% endif %}<div class="sub">{{ u.username if u.is_breakglass else u.email }}{% if u.is_breakglass and u.is_locked_out() %} · locked{% endif %}</div></td><td>{{ u.role }}{% if not u.is_breakglass %} <span class="sub">(from Entra group)</span>{% endif %}</td><td class="nowrap">{{ u.last_login|dt }}</td>
         <td>{% if current_user.can('settings') and u.id != current_user.id %}<form class="inline" method="post" action="{{ url_for('admin.toggle_user', user_id=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm {{ 'danger' if u.active }}" type="submit">{{ "Deactivate" if u.active else "Reactivate" }}</button></form>{% endif %}</td></tr>
       {% endfor %}</tbody>
     </table></div>
